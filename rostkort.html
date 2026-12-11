@@ -14,7 +14,7 @@
   --paper:#ffffff; --sheet:#ffffff; --sheet-2:#f4f4f2; --ink:#141414; --ink-2:#5f6062; --rule:#d9d9d6; --rule-soft:#ebebe8;
   --accent:#962417; --accent-soft:#f6e6e3;
   --good:#2b7a4b; --good-soft:#e7f2eb; --bad:#b3261e;
-  --qa:#8a2f2f; --qb:#2a609d; --qc:#9a7428; --qd:#3d6b53; --qg:#5f6062; --on-q:#ffffff;
+  --qa:#8a2f2f; --qb:#2a609d; --qc:#85621e; --qd:#3d6b53; --qg:#5f6062; --on-q:#ffffff;
   --f:"Albert Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
 }
@@ -82,6 +82,21 @@ main.wrap{padding-top:clamp(26px,3.6vh,44px);padding-bottom:60px}
 .mchip img{width:22px;height:22px;background:#fff;border-radius:50%;padding:2px}
 details.forbered{margin-top:36px;border-top:1px solid var(--rule)}
 details.forbered summary{cursor:pointer;padding:14px 0;font-weight:600}
+details.instruktion + details.forbered{margin-top:0}
+.instrgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;padding:8px 0 30px;font-size:.92em;line-height:1.5}
+.instrgrid h3{font-size:1em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.instrgrid p{margin-top:8px;max-width:62ch}
+.instrgrid ol,.instrgrid ul{padding-left:1.25em;display:grid;gap:6px}
+.instrgrid ol.delar{margin-top:10px}
+.instrgrid i{font-style:normal;font-weight:700}
+.instrgrid .delar i{display:inline-block;background:var(--c);color:#fff;padding:0 7px;margin:2px 2px 0 0;font-size:.9em;white-space:nowrap}
+.instrgrid kbd,.tangtab kbd{font:600 .9em var(--f);border:1px solid var(--rule);border-bottom-width:2px;padding:0 6px;color:var(--ink);background:#fff;white-space:nowrap}
+.tangtab{border-collapse:collapse;width:100%}
+.tangtab th{text-align:left;white-space:nowrap;padding:5px 14px 5px 0;vertical-align:top;font-weight:400}
+.tangtab td{padding:5px 0;border-top:1px solid var(--rule-soft)}
+.tangtab tr:first-child td{border-top:0}
+.instrgrid .bra{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:18px}
+.instrgrid .bra ul{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 36px}
 .valgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-bottom:10px}
 .val{display:grid;gap:2px;font-size:.84em;max-height:46vh;overflow:auto;padding-right:8px}
 .val label{display:grid;grid-template-columns:auto 2em 1fr;gap:8px;align-items:start;padding:6px 0;border-bottom:1px solid var(--rule-soft);cursor:pointer}
@@ -109,7 +124,7 @@ details.forbered summary{cursor:pointer;padding:14px 0;font-weight:600}
 .alt::before{content:"";position:absolute;left:-14px;top:0;bottom:0;width:6px;background:var(--c)}
 .alt .sym{font-size:2em;font-weight:800;color:var(--c);text-align:center;line-height:1}
 .alt .txt{font-size:1.28em;font-weight:500;max-width:56ch}
-.alt .bock{font-weight:700;color:var(--good);font-size:.9em;opacity:0}
+.alt .bock{font-weight:700;color:var(--good);opacity:0;white-space:nowrap}
 .alts.facit .alt:not(.ratt){opacity:.32}
 .alts.facit .alt.ratt{background:var(--good-soft)}
 .alts.facit .alt.ratt .bock{opacity:1}
@@ -151,8 +166,10 @@ details.forbered summary{cursor:pointer;padding:14px 0;font-weight:600}
 .sang .ord span{color:var(--ink-2);font-weight:500;white-space:nowrap}
 .sang.klar{background:var(--sheet-2)}
 .sang.klar h3,.sang.klar .rb,.sang.klar .ord{opacity:.55}
-.stampel{position:absolute;right:14px;top:40px;transform:rotate(-6deg);border:3px solid var(--c);color:var(--c);background:rgba(255,255,255,.92);font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 12px;font-size:.82em}
-.stampel small{display:block;font-size:.72em;letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--ink-2)}
+.sang .ord.stampad{justify-content:flex-start;border-top-color:transparent}
+.sang.klar .ord.stampad{opacity:1}
+.stampel{display:inline-flex;align-items:center;gap:.45em;transform:rotate(-2deg);transform-origin:left center;border:2px solid var(--c);color:var(--c);background:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 9px;white-space:nowrap;font-size:1em}
+.stampel small{font-size:1em;letter-spacing:0;padding-left:.45em;border-left:1px solid var(--c)}
 .avdfot{margin-top:28px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
 
 /* ---------- patient ---------- */
@@ -229,7 +246,8 @@ body.mobil{font-size:17px;min-height:100svh;background:#fff}
 .kort.tre button{grid-template-columns:auto auto;gap:18px}
 .kort button img{width:64px;height:64px;background:#fff;border-radius:50%;padding:6px;object-fit:contain}
 .kort button b{font-size:2.8rem;font-weight:800;line-height:1}
-.kort.fyra button b{font-size:1.2rem;line-height:1.15;text-align:center}
+.kort.fyra button b{font-size:clamp(.95rem,4.6vw,1.3rem);line-height:1.15;text-align:center;white-space:nowrap}
+.kort.fyra button{padding:14px 8px}
 .kort.fyra button small{font-size:.75rem;opacity:.9;text-align:center}
 .mob footer{font-size:.78rem;color:var(--ink-2);text-align:center;padding-top:12px}
 .helkort{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:4vh;background:var(--c);color:#fff;padding:20px;text-align:center}
@@ -272,7 +290,7 @@ body.mobil{font-size:17px;min-height:100svh;background:#fff}
 /* logotyp */
 .hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2vw,34px);align-items:center}
 .landbild{width:100%;height:auto;display:block;mix-blend-mode:multiply}
-.startgrid.med-bild{grid-template-columns:minmax(0,.72fr) minmax(0,1.1fr) 300px;gap:clamp(24px,3vw,56px);align-items:center}
+.startgrid.med-bild{grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,3vw,56px);align-items:center}
 .med-bild .knappar{flex-wrap:nowrap}
 .med-bild .qrkol img.qr{width:180px}
 .med-bild .qrkol .url{font-size:.62em;word-break:normal;white-space:nowrap}
@@ -303,16 +321,373 @@ body.storskarm .phuvud .port{width:clamp(130px,10vw,200px);height:clamp(130px,10
 body.storskarm .skarmbar{display:flex;opacity:.35;transition:opacity .2s}
 body.storskarm .skarmbar:hover{opacity:1}
 body.storskarm .top{display:none}
-body.storskarm main.wrap{max-width:none;padding-left:4vw;padding-right:4vw;padding-top:22px;font-size:1.1em}
-body.storskarm .metarad{padding-right:min(420px,30vw)}
-body.storskarm .qtext{font-size:clamp(2.2rem,3.6vw,4.2rem);max-width:36ch}
-body.storskarm .alt .txt{font-size:1.4em}
-body.storskarm .alt .sym{font-size:2.4em}
-body.storskarm .ikon{width:2.3em;height:2.3em}
-body.storskarm .avdhuvud{padding-right:min(420px,30vw)}
-body.storskarm .label{font-size:.85em}
-body.storskarm .salen{font-size:.95rem}
 
+
+
+/* återställ på startsidan */
+.aterstall{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.aterstall .btn{min-height:40px;padding:6px 14px;font-size:.85em}
+.aterstall .btn:disabled{opacity:.4;cursor:default}
+.aterstall .muted{font-size:.8em}
+body.storskarm .aterstall{margin-top:1.2vh;padding-top:1vh}
+body.storskarm .aterstall:has(.btn:disabled){display:none}
+body.storskarm .aterstall .btn{font-size:1rem;min-height:0;padding:.15rem .6rem}
+
+/* ---------- facit bredvid journalen ---------- */
+.patgrid.med-facit{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.ordrad{margin-top:14px;font-weight:600}
+.ordrad .label{margin-right:8px}
+.facitpanel{border-top:0}
+.fbeslut{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--c);color:#fff;padding:12px 16px}
+.fbeslut img{width:52px;height:52px;background:#fff;border-radius:50%;padding:5px;object-fit:contain;flex:none}
+.fbeslut span{display:grid;line-height:1.1;flex:1}
+.fbeslut small{font-size:.72em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.fbeslut b{font-size:1.45em;font-weight:800;white-space:nowrap}
+.fbeslut em{font-style:normal;font-weight:700;background:#fff;color:var(--ink);padding:4px 12px;font-size:.85em}
+.fbeslut em.ok{color:var(--good)} .fbeslut em.nej{color:var(--bad)}
+.facitpanel h3{margin-top:18px}
+.bk b{white-space:nowrap}
+
+/* summering */
+.sumrub{font-size:1em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px}
+.minisangar{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:28px}
+.minisangar div{font-size:.85em}
+.traff{display:flex;gap:10px 34px;flex-wrap:wrap;align-items:baseline;margin-top:22px;padding-top:14px;border-top:1px solid var(--rule)}
+.traff b{font-size:1.5em;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+.tangenter{margin-top:16px;font-size:.78em;color:var(--ink-2);line-height:1.9}
+.tangenter kbd{font:600 .9em var(--f);border:1px solid var(--rule);padding:0 6px;color:var(--ink)}
+
+/* byt röstkort – helskärm när ronden börjar */
+.byte{position:fixed;inset:0;z-index:90;background:#fff;display:grid;place-items:center;padding:4vh 6vw;cursor:pointer;animation:bytin .35s ease-out}
+@keyframes bytin{from{opacity:0}to{opacity:1}}
+.byteinner{display:grid;justify-items:center;text-align:center;gap:clamp(14px,2.6vh,30px);max-width:1200px}
+.byte .label{color:var(--accent)}
+.byte h2{font-size:clamp(2.6rem,6vw,6.2rem);font-weight:800;letter-spacing:-.035em;line-height:1}
+.byte h2 em{font-style:normal;color:var(--accent);text-transform:uppercase}
+.byte p{font-size:1.2em;max-width:44ch;color:var(--ink-2)}
+.byteflik{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);font-weight:800;font-size:1.4em;min-width:min(560px,80vw)}
+.byteflik span{padding:.45em 1em}
+.byteflik .pa{background:var(--ink);color:#fff;position:relative}
+.byteflik .pa::after{content:"";position:absolute;inset:-9px;border:3px solid var(--accent);animation:puls 1.6s ease-in-out infinite}
+@keyframes puls{50%{opacity:.15}}
+.bytekort{display:grid;grid-template-columns:repeat(4,auto);gap:10px}
+.bytekort span{display:flex;align-items:center;gap:10px;background:var(--c);color:#fff;font-weight:700;padding:8px 16px 8px 8px;white-space:nowrap}
+.bytekort img{width:40px;height:40px;background:#fff;border-radius:50%;padding:4px;object-fit:contain}
+
+
+/* salens röster */
+.salen{align-items:center}
+.salen .kn{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.salen .kn > span{margin-right:2px}
+.salen button[data-s]{font-size:.95em}
+.res{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink)}
+.res .rl{font-weight:600;color:var(--ink-2);letter-spacing:.06em;text-transform:uppercase;font-size:.85em}
+.res b{font-weight:700}
+.res.ok b{color:var(--good)} .res.nej b{color:var(--bad)}
+.res .pil{font-weight:700;color:var(--ink-2)}
+.rchip{display:inline-block;background:var(--c);color:#fff;font-weight:800;padding:1px 10px;line-height:1.5;white-space:nowrap}
+.salen .res{font-size:1.15em;margin-left:0}
+.pstyr .salen{margin-top:4px}
+
+/* små kurvor i journalen */
+.medk{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.minik{width:7.5em;height:2.5em;flex:none;overflow:visible}
+.minik .yta{fill:var(--sheet-2)}
+.minik polyline{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.minik circle{fill:var(--ink)}
+.minik circle.nu{fill:var(--accent)}
+.minik .ref{stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3;opacity:.55;vector-effect:non-scaling-stroke}
+
+/* vad ronden sparade */
+.vinst{display:grid;gap:0;border-top:1px solid var(--ink)}
+.vinst .v{display:grid;grid-template-columns:minmax(1.4em,auto) 1fr;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.vinst .v b{min-width:1.4em;font-size:3em;font-weight:800;letter-spacing:-.04em;line-height:.9;color:var(--c);text-align:right;font-variant-numeric:tabular-nums}
+.vinst .v span{font-size:1.05em}
+.vnot{font-size:.78em;color:var(--ink-2);padding-top:8px}
+.minisangar i{display:block;font-style:normal;font-weight:700;color:var(--accent);font-size:.95em}
+
+/* facitögonblicket – stämpel */
+main.nyss .fbeslut{animation:stampa .55s cubic-bezier(.2,.9,.3,1.3) both}
+main.nyss .facitpanel h3,main.nyss .facitpanel li,main.nyss .regel{animation:upp .45s ease-out both}
+main.nyss .facitpanel h3{animation-delay:.25s}
+main.nyss .facitpanel li:nth-child(1){animation-delay:.35s} main.nyss .facitpanel li:nth-child(2){animation-delay:.45s}
+main.nyss .facitpanel li:nth-child(3){animation-delay:.55s} main.nyss .facitpanel li:nth-child(4){animation-delay:.65s}
+main.nyss .regel{animation-delay:.8s}
+main.nyss .alt.ratt{animation:rattfras .7s ease-out both}
+main.nyss .alts.facit .alt:not(.ratt){animation:blekna .5s ease-out both}
+main.nyss .alt.ratt .bock{animation:stampa .45s .15s cubic-bezier(.2,.9,.3,1.3) both}
+main.nyss .forklaring{animation:upp .45s .3s ease-out both}
+main.nyss .salen .res{animation:upp .4s .5s ease-out both}
+@keyframes stampa{0%{opacity:0;transform:scale(1.45) rotate(-3deg)}55%{opacity:1;transform:scale(.97) rotate(0)}100%{opacity:1;transform:none}}
+@keyframes upp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rattfras{0%{background:transparent}35%{background:#cfe6d7}100%{background:var(--good-soft)}}
+@keyframes blekna{from{opacity:1}to{opacity:.32}}
+@media (prefers-reduced-motion:reduce){main.nyss *{animation:none!important}}
+
+/* storskärm: nya delar */
+body.storskarm :is(.res .rl,.vnot,.minisangar i,.salen button[data-s]){font-size:1rem}
+body.storskarm .salen .res{font-size:1rem}
+body.storskarm .rchip{padding:0 .35rem;line-height:1.35}
+body.storskarm .medk{gap:.5rem}
+body.storskarm .minik{width:6rem;height:2rem;margin:-.25rem 0}
+body.storskarm .vinst .v{padding:.9vh 0;gap:.7rem;line-height:1.2}
+body.storskarm .vinst .v b{font-size:1.9rem}
+body.storskarm .vinst .v span{font-size:1rem}
+body.storskarm .vnot{padding-top:.5vh;line-height:1.2}
+body.storskarm .minisangar i{line-height:1.2}
+
+
+/* ---------- korridoren (rondens översikt) ---------- */
+.korridor{display:grid;gap:clamp(16px,2.6vh,30px)}
+.vagg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.rum{display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:var(--ink)}
+/* scenen: vägg, ledstång, golv */
+.scen{--vagg:#f1f0ec;position:relative;display:grid;justify-items:center;align-content:end;background:var(--vagg);padding-top:clamp(12px,2vh,22px);border-bottom:clamp(10px,1.5vh,15px) solid #dcdad3;box-shadow:inset 0 -4px 0 var(--ink-2)}
+.scen::before{content:"";position:absolute;left:0;right:0;top:58%;height:7px;background:#cfccc3;border-top:1px solid #bdb9ae;border-bottom:1px solid #e4e1d9}
+.lampa{position:relative;width:26%;height:7px;background:#c9c7c0;margin-bottom:7px;transition:background .3s,box-shadow .3s}
+.rum.tur .lampa{background:var(--accent);box-shadow:0 0 14px 3px rgba(150,36,23,.45);animation:lampa 2.2s ease-in-out infinite}
+@keyframes lampa{50%{box-shadow:0 0 5px 1px rgba(150,36,23,.25)}}
+.oppning{position:relative;display:block;height:clamp(170px,26vh,280px);width:auto;aspect-ratio:1/2;background:linear-gradient(180deg,#3b3b3a 0%,#262626 70%,#1c1c1c 100%);outline:clamp(5px,.5vw,8px) solid #9fa3a3;perspective:900px;margin-bottom:4px}
+.oppning::after{content:"";position:absolute;right:10%;top:16%;width:38%;height:26%;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.04))}
+.dorr{position:absolute;inset:0;z-index:1;display:grid;grid-template-rows:auto auto 1fr;justify-items:center;border:1px solid #7c5533;transform-origin:left center;transition:transform .55s cubic-bezier(.3,.7,.2,1),box-shadow .55s;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 7px,rgba(90,55,25,.09) 7px 8px,rgba(255,255,255,0) 8px 13px,rgba(255,235,200,.08) 13px 15px),
+    linear-gradient(100deg,#c08d5c 0%,#ac7a4b 45%,#b9875a 70%,#a27045 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,230,200,.25)}
+.dorr .nr{margin-top:8%;font-size:.8em;font-weight:800;color:var(--ink);background:#f6f5f1;border:1px solid #6e6a60;padding:0 .5em;line-height:1.35}
+.fonster{position:relative;display:block;width:62%;aspect-ratio:1/1.15;margin-top:7%;background:#d9dcdb;border:3px solid #8a8780;outline:1px solid #5d4128;overflow:hidden}
+.fonster img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.portratt-skylt .fonster{position:absolute;left:38%;top:17%;margin:0;width:24%;aspect-ratio:auto;height:40%;background:linear-gradient(160deg,#eef3f3 0%,#c9d3d4 55%,#b7c2c3 100%)}
+.portratt-skylt .fonster::before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 38%,rgba(255,255,255,0) 46%,rgba(255,255,255,0) 60%,rgba(255,255,255,.35) 64%,rgba(255,255,255,0) 70%)}
+.handtag{position:absolute;right:9%;top:55%;width:17%;height:5px;background:linear-gradient(#e8e8e4,#9c9b95);border:1px solid #6d6b64;border-radius:3px}
+.spark{position:absolute;left:0;right:0;bottom:0;height:11%;background:linear-gradient(180deg,#d9d9d5,#bfbfba);border-top:1px solid #a6a6a0}
+.rum:hover .dorr,.rum:focus-visible .dorr{transform:rotateY(-38deg);box-shadow:10px 0 22px rgba(0,0,0,.35)}
+.rum.pagar .dorr{transform:rotateY(-26deg);box-shadow:8px 0 18px rgba(0,0,0,.3)}
+.rum.klar .dorr{filter:saturate(.3) brightness(1.1)}
+.rum.klar .fonster img{filter:grayscale(1);opacity:.55}
+/* bildtexten under korridoren */
+.rum .text{display:grid;gap:2px;align-content:start;justify-items:center;text-align:center;padding:10px 10px 0}
+.rum .text h3{font-size:1.25em;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.rum .text h3 span{font-weight:500;color:var(--ink-2);font-size:.75em;letter-spacing:0}
+.rum .text h3 .port{width:1.5em;height:1.5em;vertical-align:-.35em;margin-right:.35em}
+.rum .text .rb{font-size:.9em;line-height:1.25;color:var(--ink-2);overflow-wrap:break-word;hyphens:auto;max-width:24ch}
+.rum .text .ab{font-size:.78em;color:var(--ink-2);margin-top:2px;line-height:1.25}
+.rum .text .pagartxt{font-size:.78em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:2px}
+.rum .text .stampel{margin-top:5px;font-size:.85em;letter-spacing:.03em;padding:1px 7px;max-width:100%}
+.rum:hover .text h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.rum.klar .text h3,.rum.klar .text .rb{opacity:.5}
+@media (prefers-reduced-motion:reduce){.dorr,.lampa{transition:none!important;animation:none!important}}
+@media (max-width:1100px){.vagg{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+@media (max-width:620px){.oppning{height:200px}}
+
+
+/* ---------- egna frågor och fall ---------- */
+.versionsnamn{display:block;color:var(--accent);margin-bottom:6px}
+.egenrad{display:grid;grid-template-columns:1fr auto auto;gap:12px 24px;align-items:end;padding:16px 18px;margin:4px 0 22px;background:var(--sheet-2);border-left:3px solid var(--accent)}
+.egenrad > div{display:grid;gap:2px}
+.egenrad b{font-size:1.05em}
+.estatus{font-size:.82em;color:var(--ink-2)}
+.estatus.andrad{color:var(--accent);font-weight:600}
+.estatus.klar{color:var(--good);font-weight:600}
+.egnamn{display:grid;gap:4px;font-size:.78em;font-weight:600;color:var(--ink-2)}
+.egnamn input{font:inherit;font-size:1.15em;font-weight:500;color:var(--ink);padding:8px 10px;border:1px solid var(--rule);background:#fff;min-width:15em}
+.egenrad .btn:disabled{opacity:.4;cursor:default}
+.valrad{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;border-bottom:1px solid var(--rule-soft)}
+.valrad label{border-bottom:0!important}
+.val .port{width:2em;height:2em;margin-top:2px}
+.radknapp{display:flex;gap:12px;padding-top:8px;white-space:nowrap}
+.radknapp .lank{font-size:.9em}
+.egentag{display:inline-block;background:var(--accent);color:#fff;font-size:.72em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:0 6px;margin-right:6px;vertical-align:1px}
+#patinfo{font-size:.85em;color:var(--accent);margin-left:8px}
+/* redigeringsrutan */
+body.ruta-oppen{overflow:hidden}
+.redigera{position:fixed;inset:0;z-index:120;background:rgba(20,20,20,.5);display:grid;place-items:start center;overflow:auto;padding:4vh 16px}
+.rpanel{background:#fff;width:min(980px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3);border-top:4px solid var(--accent)}
+.rpanel header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 28px 0}
+.rpanel h2{font-size:1.5em;font-weight:800;letter-spacing:-.02em}
+.rpanel form{display:grid;gap:18px;padding:18px 28px 26px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}
+.falt{display:grid;gap:5px;align-content:start;border:0;padding:0;margin:0;min-width:0}
+.falt.bred,.fgrid .falt.bred{grid-column:1/-1}
+.falt > span,.falt legend{font-size:.82em;font-weight:700;letter-spacing:.03em;color:var(--ink)}
+.falt small,.falt legend small{font-size:.92em;font-weight:400;color:var(--ink-2)}
+.falt input:not([type=radio]),.falt textarea{font:inherit;font-size:.95em;color:var(--ink);padding:9px 11px;border:1px solid var(--rule);background:#fff;width:100%;resize:vertical;line-height:1.4}
+.falt input:focus,.falt textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.falt legend{margin-bottom:8px}
+.altfalt{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;margin-bottom:8px}
+.altfalt b{display:grid;place-items:center;width:2em;height:2em;background:var(--c);color:#fff;font-weight:800}
+.altfalt input[type=radio],.bildval input,.beslutval input{accent-color:var(--accent);width:18px;height:18px}
+.bildval{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;max-height:240px;overflow:auto;padding:2px}
+.bildval label{position:relative;cursor:pointer;display:block}
+.bildval input{position:absolute;opacity:0}
+.bildval img{width:100%;aspect-ratio:1;display:block;border:3px solid transparent;border-radius:50%}
+.bildval input:checked + img{border-color:var(--accent);box-shadow:0 0 0 2px #fff inset}
+.bildval input:focus-visible + img{outline:2px solid var(--ink)}
+.beslutval{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.beslutval label{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:center;padding:9px 10px;border:2px solid var(--rule);cursor:pointer;border-top:5px solid var(--c)}
+.beslutval label:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.beslutval img{width:26px;height:26px}
+.beslutval b{font-size:.9em}
+.valfritt{border-top:1px solid var(--rule);padding-top:10px}
+.valfritt summary{cursor:pointer;font-weight:600;font-size:.9em;padding:4px 0 10px}
+.ransvar{font-size:.8em;color:var(--ink-2);background:var(--sheet-2);padding:10px 12px}
+.rknappar{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:16px}
+.rfel{margin-right:auto;color:var(--bad);font-weight:600;font-size:.9em}
+.btn.fara{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (max-width:760px){.fgrid,.egenrad{grid-template-columns:1fr}.beslutval{grid-template-columns:1fr 1fr}}
+
+/* ===================================================================
+   STORSKÄRM – projektor. Grundstorlek skalar med skärmhöjden, aldrig
+   under 24 px. Allt ska rymmas utan scroll på 1366×768.
+   =================================================================== */
+html.storskarm{font-size:max(24px,min(3.1vh,1.76vw))}
+body.storskarm{font-size:1rem;line-height:1.32}
+body.storskarm main.wrap{max-width:none;padding:2.4vh 3.6vw 0;font-size:1rem}
+/* inga texter mindre än grundstorleken */
+body.storskarm :is(.label,.fasrad,.metarad,.metarad .nr span,.lg small,.sang .snr,.sang .ord,.sang .ord span,.sang .rb,.sang h3 span,.stampel small,.kurva,.kurva tr.sekt th,.bk small,.salen,.muted,.fyra span,.siffra span,.minisangar div,.minisangar small,.prub,.ptxt .t,.ptxt .pp,.url,.avdhuvud p,.story,.forklaring,.facitpanel ul,.alt .txt,.instr,.pstyr .instr,.styr .instr,.fbeslut small,.fbeslut em,.ordin span,.pnamn span,.sumrub,.slut,.traff,.byte p){font-size:1rem}
+/* föreläsarens knappar döljs – styrs med klicker och tangenter */
+body.storskarm :is(.styr .row,.pstyr .row,.pnav,.avdfot,.forbered,.start .knappar,.start p.muted,.lagen,.avdhuvud .muted){display:none!important}
+body.storskarm .salen:not(:has(.res)){margin:0}
+/* föreläsarens röstpanel: diskret nere till höger, tydlig när musen är där */
+html.storskarm body .salen .kn{position:fixed;right:12px;bottom:12px;z-index:300;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;font-size:15px;line-height:1.2;padding:6px 6px 6px 14px;border-radius:999px;background:var(--sheet);box-shadow:0 4px 18px rgba(0,0,0,.18),0 0 0 1px var(--rule-soft);opacity:.3;transition:opacity .2s}
+html.storskarm body .salen .kn:hover,html.storskarm body .salen .kn:focus-within{opacity:1}
+html.storskarm body .salen .kn > span{font-size:15px;color:var(--ink-2);font-weight:600;margin-right:4px;white-space:nowrap}
+html.storskarm body .salen .kn button{font-size:15px;min-height:34px;min-width:34px;padding:2px 12px;border-radius:999px;border:1px solid var(--rule);background:#fff;font-weight:700;white-space:nowrap}
+html.storskarm body .salen .kn button.vald{background:var(--ink);border-color:var(--ink);color:#fff}
+/* knappraden uppe till höger syns bara när musen är där */
+body.storskarm .skarmbar{opacity:0}
+body.storskarm .skarmbar:hover,body.storskarm .skarmbar:focus-within{opacity:1}
+body.storskarm .ikon{width:1.7em;height:1.7em}
+body.storskarm .label{letter-spacing:.06em}
+
+/* metaraden */
+body.storskarm .metarad{padding-bottom:.4rem}
+body.storskarm .fasrad li+li::before{width:1.2rem;margin:0 .45rem}
+body.storskarm .fasrad li i{width:.45rem;height:.45rem}
+
+/* del 1: frågan */
+body.storskarm .qtext{font-size:1.5rem;max-width:46ch;margin:3vh 0 2.4vh;line-height:1.18}
+body.storskarm .alt{gap:.8rem;padding:1.3vh .6rem 1.3vh 0}
+body.storskarm .alt .sym{font-size:1.55rem}
+body.storskarm .alt .txt{max-width:none}
+body.storskarm .forklaring{margin-top:2vh;padding:.1rem 0 .1rem .8rem;max-width:none}
+body.storskarm .salen{margin-top:1vh}
+body.storskarm .styr{margin-top:2.6vh;grid-template-columns:1fr}
+body.storskarm .styr .instr b,body.storskarm .pstyr .instr b{font-size:1.1rem}
+body.storskarm .timer{gap:.8rem}
+body.storskarm .timer .tal{font-size:2.3rem}
+body.storskarm .tbar{height:6px;margin-top:.5rem}
+
+/* del 2: avdelningen */
+body.storskarm .avdhuvud{padding-bottom:1.2vh;padding-right:0;gap:1rem}
+body.storskarm .avdhuvud h2{font-size:1.7rem}
+body.storskarm .avdhuvud p{max-width:none;margin-top:.2rem}
+body.storskarm .legend{margin:1.6vh 0 1.8vh;gap:.6rem}
+body.storskarm .lg{border-top-width:5px;padding-top:.3rem;gap:.4rem}
+body.storskarm .lg .ikon{width:1.5em;height:1.5em}
+body.storskarm .lg small{display:none}
+body.storskarm .sangar{gap:1.4vh 1vw}
+body.storskarm .sang{padding:.35rem .55rem .4rem;min-height:0;gap:.15rem}
+body.storskarm .sang .snr{letter-spacing:.04em}
+body.storskarm .sang h3{font-size:1.1rem;line-height:1.05}
+body.storskarm .sang .rb{line-height:1.2;display:block}
+body.storskarm .shuvud{gap:.5rem;align-items:start}
+body.storskarm .shuvud .port{width:2.6rem;height:2.6rem}
+body.storskarm .sang .ord{padding-top:.25rem;line-height:1.2}
+body.storskarm .stampel{letter-spacing:.02em;padding:0 .35rem}
+body.storskarm .sang:hover{transform:none}
+
+/* del 2: patienten */
+body.storskarm .patgrid{margin-top:2vh;gap:3vw;grid-template-columns:minmax(0,1fr) minmax(0,.92fr)}
+body.storskarm .patgrid.med-facit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.2vw}
+body.storskarm .med-facit .story{line-height:1.25}
+body.storskarm .phuvud{gap:.7rem}
+body.storskarm .phuvud .port{width:3.6rem;height:3.6rem}
+body.storskarm .pnamn{font-size:1.75rem;line-height:1}
+body.storskarm .pnamn span{letter-spacing:0}
+body.storskarm .prub{margin-top:.15rem}
+body.storskarm .story{margin-top:1.4vh;max-width:none;line-height:1.3}
+body.storskarm .kurva{margin-top:1.4vh}
+body.storskarm .kurva th{padding:.16rem .7rem .16rem 0;white-space:normal;width:7.2em;line-height:1.2}
+body.storskarm .kurva td{padding:.16rem 0;line-height:1.25}
+body.storskarm .kurva tr.sekt th{padding-top:.45rem;letter-spacing:.05em}
+body.storskarm .ordrad{margin-top:1vh}
+body.storskarm .ordin{padding:.4rem .7rem}
+body.storskarm .ordin b{font-size:1.2rem;margin-top:0}
+body.storskarm .beslut{gap:.45rem;margin-top:1.4vh}
+body.storskarm .bk{padding:.5rem .6rem;gap:0 .55rem;min-height:0}
+body.storskarm .bk img{width:2rem;height:2rem;padding:3px}
+body.storskarm .bk b{font-size:1.05rem}
+body.storskarm .bk small{line-height:1.2}
+body.storskarm .pstyr{margin-top:2vh;gap:.4rem}
+body.storskarm .fbeslut{padding:.4rem .7rem;gap:.6rem}
+body.storskarm .fbeslut img{width:2.1rem;height:2.1rem}
+body.storskarm .fbeslut b{font-size:1.3rem}
+body.storskarm .fbeslut em{padding:.1rem .5rem}
+body.storskarm .facitpanel h3{font-size:1.3rem;margin-top:1.4vh;line-height:1.12}
+body.storskarm .facitpanel ul{margin-top:1.2vh;gap:.9vh;max-width:none;line-height:1.26}
+body.storskarm .facitpanel li{padding-left:.8rem}
+body.storskarm .facitpanel li::before{top:.5em;width:.3rem;height:.3rem}
+body.storskarm .regel{margin-top:1.6vh;font-size:1.05rem;max-width:none;padding-left:.6rem;line-height:1.2}
+
+/* del 3: summeringen */
+body.storskarm .sum h2{font-size:1.7rem}
+body.storskarm .sumgrid{margin-top:1.4vh;gap:3vw;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.storskarm .sumrub{margin-bottom:.3rem;letter-spacing:.06em}
+body.storskarm .fyra li{padding:1vh 0;gap:.6rem;grid-template-columns:1.4em 1fr}
+body.storskarm .fyra li::before{font-size:1.4rem}
+body.storskarm .fyra b{font-size:1.05rem}
+body.storskarm .siffra{padding:.7vh 0;gap:.7rem;line-height:1.2}
+body.storskarm .siffra b{font-size:1.45rem}
+body.storskarm .minisangar{margin-top:2vh;gap:.6rem}
+body.storskarm .minisangar div{line-height:1.15;border-top-width:5px;padding-top:.3rem}
+body.storskarm .minisangar .port{width:2rem;height:2rem}
+body.storskarm .traff{margin-top:1.4vh;padding-top:.8vh;gap:.3rem 1.3rem}
+body.storskarm .traff b{font-size:1.3rem}
+body.storskarm .slut{margin-top:1.4vh;max-width:none}
+body.storskarm .sum > .row{display:none}
+
+/* startsidan */
+body.storskarm .startgrid.med-bild{grid-template-columns:minmax(0,1fr) auto;gap:3vw}
+body.storskarm .landbild{max-height:34vh;width:auto;max-width:100%;margin:0 auto}
+body.storskarm .start h1{font-size:3rem}
+body.storskarm .start .lead{font-size:1.15rem;margin-top:.6rem;max-width:34ch}
+body.storskarm .startgrid .qrkol{padding:.6rem .8rem;gap:.3rem}
+body.storskarm .med-bild .qrkol img.qr{width:28vh}
+body.storskarm .med-bild .qrkol .url{font-size:1rem}
+body.storskarm .plan{height:44vh;margin:1vh 0 0}
+body.storskarm .pst{top:calc(var(--yp) * 1% - 7.5vh);width:30%;gap:.5vh}
+body.storskarm .prund{width:15vh;height:15vh;border-width:3px;padding:4px}
+body.storskarm .pnr{width:1.6rem;height:1.6rem;font-size:1rem;border-width:2px}
+body.storskarm .ptxt{gap:0}
+body.storskarm .ptxt b{font-size:1.15rem}
+body.storskarm .ptxt .pp{max-width:26ch;line-height:1.2}
+
+
+/* storskärm: korridoren */
+body.storskarm :is(.rum .text .rb,.rum .text h3 span,.dorr .nr,.rum .text .pagartxt,.rum .text .stampel){font-size:1rem}
+body.storskarm .rum .text .ab{display:none}
+body.storskarm .korridor{gap:1.4vh}
+body.storskarm .scen{padding-top:1.2vh}
+body.storskarm .oppning{height:21vh;width:auto;aspect-ratio:1/2}
+body.storskarm .avdhuvud + .legend{display:none}
+body.storskarm .rum.klar .text .rb,body.storskarm .avdhuvud p{display:none}
+body.storskarm .avdhuvud{margin-bottom:2vh}
+body.storskarm .lampa{height:5px;margin-bottom:5px}
+body.storskarm .rum .text{padding:.6vh .3rem 0;gap:0}
+body.storskarm .rum .text h3{font-size:1.1rem}
+body.storskarm .rum .text .rb{line-height:1.2;max-width:none}
+body.storskarm .rum .text .stampel{text-transform:none;letter-spacing:0;padding:0 .3rem;gap:.3em;margin-top:.2rem}
+body.storskarm .rum .text .pagartxt{letter-spacing:.03em}
+
+/* byt röstkort */
+html.storskarm .byte h2{font-size:3rem}
+html.storskarm .byteflik{font-size:1.3rem}
+html.storskarm .bytekort span{font-size:1rem}
+html.storskarm .bytekort img{width:1.6rem;height:1.6rem}
+html.storskarm .qrkort .url{font-size:1rem}
+
+@media (max-width:800px){ .instrgrid{grid-template-columns:1fr} }
 @media (max-width:1100px){
   .startgrid,.patgrid,.sumgrid{grid-template-columns:1fr}
   .sangar{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -342,6 +717,7 @@ const BESLUT = {
   D:{namn:"Sätt ut", kort:"Avsluta antibiotikan", farg:"var(--qa)", ikon:"kh_a"}
 };
 const BESLUTORDNING = ["A","B","C","D"];
+
 
 
 
