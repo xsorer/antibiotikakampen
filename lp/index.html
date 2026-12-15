@@ -110,6 +110,16 @@ body.teach .opt.miss .tag{color:var(--cor)}
 textarea{display:block;width:100%;min-height:76px;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
 .fac{display:none;margin-top:24px;border:2px solid var(--ok);background:var(--okbg);border-radius:14px;padding:16px 18px}
 body.teach .fac{display:block}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.kf div{background:var(--bg);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}
+.gq{font-size:14px;color:var(--mut)}
+.kf span{font-size:13px;color:var(--mut)}.kf b{font-variant-numeric:tabular-nums}.kf em{font-style:normal;font-size:14px}
+@media(min-width:1000px){.kf{grid-template-columns:repeat(4,minmax(0,1fr))}.case .kf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:18px}
+.score .sl{font-weight:600;color:var(--pet);flex-basis:100%}
+@media(min-width:600px){.score .sl{flex-basis:auto}}
+.score b{font-family:Outfit,Inter,sans-serif;font-size:24px;font-variant-numeric:tabular-nums}
+.score small{display:block;font-size:13px;color:var(--mut)}
 .fac h3{display:flex;gap:8px;align-items:center;font-size:18px;color:var(--ok);margin-bottom:8px;line-height:1.25}
 .fac p{margin:0 0 8px}.fac p:last-child{margin:0}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
@@ -177,29 +187,29 @@ const K=[
  {id:'A',t:'82-årig man inkommer medvetslös med feber 38,5. När du smärtstimulerar i käkvinkeln lyfter han högerhanden från underlaget och grimaserar.',a:'f',c:'Medvetslös – reagerar bara på smärtstimulering. Tänk också på hjärnblödning.'},
  {id:'B',t:'42-årig kvinna söker med hängande höger mungipa och kan inte stänga höger öga sedan två dagar. Hon är klar och vaken. Har även haft ont i vänster arm senaste veckan.',a:'a',c:'Perifer facialispares är <b>inte</b> en kontraindikation mot LP.'},
  {id:'C',t:'22-årig kvinna inkommer kraftigt allmänpåverkad med lågt blodtryck, feber och frossa. Hon är somnolent men tittar upp direkt när du tilltalar henne. Petekier över underbenen.',a:'a',c:'Det finns lång erfarenhet av LP vid septisk påverkan utan ökad risk. Praktiska LP-problem får dock aldrig fördröja övrig sepsisbehandling, inklusive antibiotika.'},
- {id:'D',t:'76-årig kvinna inkommer med förlamning i höger arm, svaghet i höger ben och svårt att hitta ord. Debuterade för 2 timmar sedan. Temp 38,1.',a:'f',c:'Fokalt neurologiskt bortfall (hemipares, afasi). Tänk stroke.'},
+ {id:'D',t:'76-årig kvinna inkommer med förlamning i höger arm, svaghet i höger ben och svårt att hitta ord. Debuterade för 2 timmar sedan. Temp 38,1.',a:'n',c:'Akut debuterat fokalt bortfall (hemipares, afasi) för 2 timmar sedan – handläggs som misstänkt stroke. Låggradig feber räcker inte som skäl att misstänka CNS-infektion, så LP är inte aktuell.'},
  {id:'E',t:'52-årig man kommer med sin hustru. Han har själv svårt att minnas hur det varit senaste dagarna men hustrun berättar att han haft feber i 3 dagar och gradvis blivit allt tröttare, börjat sova långa stunder dagtid och säger ofta fel ord. Han är vaken men säger att det är år 1996 och tittar ut genom fönstret när du frågar var han befinner sig.',a:'a',c:'Enbart förvirring är inte ett fokalt bortfall.'},
  {id:'F',t:'69-årig kvinna med förmaksflimmer, hypertoni och diabetes. Behandlas med flera olika läkemedel, bland annat Eliquis. Hon har hög feber och huvudvärk, är trött och tagen samt något nackstel.',a:'f',c:'NOAK-behandling. LP efter utsättning av NOAK i 48 timmar. Vårdprogrammet för bakteriella CNS-infektioner anger dock 24 timmar vid normal njurfunktion – en bra diskussionspunkt.'}
 ];
 const DX=[['A','Viral encefalit'],['B','Viral meningit'],['C','Bakteriell meningit (ej borrelia)'],['D','Neuroborrelios'],['E','Infektion utan CNS-engagemang']];
 const MB=[['A','Snabb-PCR för CNS-infektioner (14 agens)'],['B','PCR för 16S rRNA'],['C','Bakterieodling'],['D','Serologi för TBE'],['E','Serologi för borrelia'],['F','TB-odling'],['G','Ingen mikrobiologisk analys']];
 const L=[
- {id:1,t:'Den första september söker en tidigare frisk 22-årig kvinna med svår huvudvärk och feber sedan 4 dagar. Inga andra symtom. Påtagligt ljuskänslig och svårt att böja huvudet mot bröstet. Klar och orienterad.',
+ {id:1,tl:'Mononukleär pleocytos under 500, lätt förhöjt albumin och nästan normalt laktat talar för viral meningit. Patienten är klar och orienterad, alltså inget som talar för encefalit.',t:'Den första september söker en tidigare frisk 22-årig kvinna med svår huvudvärk och feber sedan 4 dagar. Inga andra symtom. Påtagligt ljuskänslig och svårt att böja huvudet mot bröstet. Klar och orienterad.',
   lab:['404','75','<3','510','2,1','2,8|5,2'],d:'B',m:['A','D'],
   c:'Patienten var positiv för HSV-2. Likvorodling gjordes inte. Fick peroral behandling med valaciklovir 2 g × 3 i väntan på PCR-svaret. Hade haft recidiverande herpes tidigare på olika ställen.'},
- {id:2,t:'Den 21 februari söker en 75-årig man som behandlas för myelom med cytostatika. Han har under gårdagen fått svår huvudvärk och hög feber. På akutmottagningen omtöcknad och högfebril.',
+ {id:2,tl:'Kraftigt förhöjt albumin, mycket högt laktat och klart sänkt glukoskvot (0,20 – mycket lägre än vad det höga P-glukoset kan förklara) talar för bakteriell meningit – trots att mononukleära celler dominerar. Listeria kan ge en sådan bild, särskilt hos immunsupprimerade.',t:'Den 21 februari söker en 75-årig man som behandlas för myelom med cytostatika. Han har under gårdagen fått svår huvudvärk och hög feber. På akutmottagningen omtöcknad och högfebril.',
   lab:['150','30','45','1800','11','2,1|10,7'],d:'C',m:['A','B','C'],
   c:'Man kan även överväga TBE-serologi, men det kommer i fjärde hand.</p><p>Positiv för <i>Listeria</i> i 16S rRNA och växt av <i>Listeria</i> i både blod- och likvorodling.'},
- {id:3,t:'Den 15 januari söker en 62-årig man på grund av hastigt påkommen feber och tilltagande huvudvärk sedan gårdagen. Illamående och har kräkts ett par gånger. Håller handen för ögonen för att slippa lampljuset och är mycket trött, svarar långsamt men adekvat.',
+ {id:3,tl:'Klassisk bakteriell bild: över 2500 neutrofila, kraftigt förhöjt albumin, förhöjt laktat och klart sänkt glukoskvot (0,26).',t:'Den 15 januari söker en 62-årig man på grund av hastigt påkommen feber och tilltagande huvudvärk sedan gårdagen. Illamående och har kräkts ett par gånger. Håller handen för ögonen för att slippa lampljuset och är mycket trött, svarar långsamt men adekvat.',
   lab:['130','210','2600','1500','4,2','1,8|6,8'],d:'C',m:['A','B','C'],
   c:'Växt av känsliga pneumokocker, positiv 16S rRNA.'},
- {id:4,t:'Den 16 augusti kommer en tidigare frisk 35-årig man till akuten. Han svarar bara ”ja” på alla frågor du ställer. Medföljande anhörig berättar att han haft feber i en vecka och klagat över yrsel och dubbelseende de senaste två dagarna, men nu säger han bara enstaka ord och förstår inte hur man klär på sig eller öppnar en dörr.',
+ {id:4,tl:'Måttlig mononukleär pleocytos och lätt förhöjt laktat. Glukoskvoten 0,48 är ett gränsfall som inte ändrar bilden – det kliniska avgör: afasi, apraxi och dubbelseende tyder på encefalit. Sensommar och feber följt av neurologiska symtom – tänk TBE.',t:'Den 16 augusti kommer en tidigare frisk 35-årig man till akuten. Han svarar bara ”ja” på alla frågor du ställer. Medföljande anhörig berättar att han haft feber i en vecka och klagat över yrsel och dubbelseende de senaste två dagarna, men nu säger han bara enstaka ord och förstår inte hur man klär på sig eller öppnar en dörr.',
   lab:['112','23','3','540','2,8','3,2|6,7'],d:'A',m:['A','D'],
   c:'Positiv för TBE-IgM i likvor och serum. Negativ 16S rRNA och odling. Negativ borreliaserologi.'},
- {id:5,t:'Den 7 september söker en tidigare frisk 57-årig kvinna på grund av smärtor i vänster ben sedan några veckor. Smärtorna är värst på natten men blir lite bättre när hon går. Har gjort röntgen av knät som var normal och ultraljud av benet utan tecken på DVT.',
+ {id:5,tl:'Uttalad mononukleär pleocytos och måttligt förhöjt albumin. Nattlig radikulär smärta i benet utan feber passar med neuroborrelios.',t:'Den 7 september söker en tidigare frisk 57-årig kvinna på grund av smärtor i vänster ben sedan några veckor. Smärtorna är värst på natten men blir lite bättre när hon går. Har gjort röntgen av knät som var normal och ultraljud av benet utan tecken på DVT.',
   lab:['701','69','<3','910','3,4','3,3|5,7'],d:'D',m:['E'],
   c:'Borrelia-IgG positiv i likvor med likvor/serumkvot >1,5 (614/200 AU/mL).'},
- {id:6,t:'Den 7 maj söker en 38-årig kvinna med 4 dygns hög feber och svår huvudvärk som blir värre i starkt ljus. Generella muskelsmärtor och utstrålande smärtor mot båda låren. Vänster ansiktshalva ”känns konstig”.',
+ {id:6,tl:'Normal likvor: inga celler och normalt albumin. Symtomen beror inte på en CNS-infektion.',t:'Den 7 maj söker en 38-årig kvinna med 4 dygns hög feber och svår huvudvärk som blir värre i starkt ljus. Generella muskelsmärtor och utstrålande smärtor mot båda låren. Vänster ansiktshalva ”känns konstig”.',
   lab:['<3','<3','<3','180','1,3','2,8|5,1'],d:'E',m:['G'],
   c:'Fortsatt hög feber i totalt 8 dygn. Fick finprickigt exantem och övergående trombocytopeni. Sannolikt virusinfektion. Hade röjt halm 2 veckor innan insjuknandet – sorkfeber?'}
 ];
@@ -225,7 +235,7 @@ function tag(ok,mine){return !teach?'':ok?`<span class="tag">${ICO.ok}Rätt svar
 
 function rKontra(){
   const sumOn=teach&&ik===K.length;
-  let h=chips(K,ik,x=>S.k[x.id],teach?`<button class="sum" data-go="${K.length}" aria-current="${sumOn}">Genomgång</button>`:'');
+  let h=(teach?score():'')+chips(K,ik,x=>S.k[x.id],teach?`<button class="sum" data-go="${K.length}" aria-current="${sumOn}">Genomgång</button>`:'');
   if(sumOn){
     h+=`<div class="card"><h2>Kontraindikationer mot akut LP</h2>
     <ul class="list">
@@ -253,7 +263,7 @@ function rKontra(){
   }
   const c=K[ik],v=S.k[c.id];
   const o=(val,lab)=>{const ok=c.a===val,mine=v===val;return `<button class="opt ${ok?'ok':mine?'miss':''}" data-k="${val}" aria-pressed="${mine}"><span class="tx">${lab}</span>${tag(ok,mine)}</button>`};
-  h+=`<div class="card case"><div class="cl"><img class="pic" src="img/fall${c.id}.jpg" alt="" width="900" height="600"><h2>Fall ${c.id}</h2><p class="pt">${c.t}</p></div><div class="cr">
+  h+=`<div class="card case"><div class="cl"><img class="pic" src="img/fall${c.id}.jpg" alt="" width="900" height="900"><h2>Fall ${c.id}</h2><p class="pt">${c.t}</p></div><div class="cr">
    <p class="q">Vill du göra akut lumbalpunktion, fördröjd lumbalpunktion eller avstå helt?</p>
    <div class="opts big">${o('a','Akut LP')}${o('f','Fördröjd LP')}${o('n','Avstå helt')}</div>
    <p class="q">Varför? <span>(valfritt)</span></p>
@@ -263,10 +273,28 @@ function rKontra(){
   main.innerHTML=h;
 }
 
+const num=x=>x.startsWith('<')?0:parseFloat(x.replace(',','.'));
+const fx=n=>String(n).replace('.',',');
+function keyFind(c){
+  const [ly,mo,ne,al,la,gl]=c.lab.map(x=>x.split('|')[0]),p=parseFloat(c.lab[5].split('|')[1].replace(',','.'));
+  const mono=num(ly)+num(mo),neu=num(ne),tot=mono+neu;
+  const totT=tot===0?'&lt;3':(ly.startsWith('<')||mo.startsWith('<')||ne.startsWith('<')?'≈':'')+tot;
+  const dom=tot===0?'Inga celler':neu>mono?'Neutrofil dominans':'Mononukleär dominans';
+  const a=num(al),aT=a<320?'normalt':a<=1000?'lätt–måttligt förhöjt':'kraftigt förhöjt';
+  const l=num(la),lT=l>1.8?'förhöjt':'normalt';
+  const q=num(gl)/p,qT=q<0.4?'sänkt':q<0.5?'gränsfall':'inte sänkt';
+  return [['Leukocyter',totT+' ×10⁶/L',dom],['Albumin',al+' mg/L',aT],['Laktat',la+' mmol/L',lT],['Glukoskvot',fx(q.toFixed(2)),qT]];
+}
+function score(){
+  const k=K.filter(c=>S.k[c.id]===c.a).length;
+  const d=L.filter(c=>S.d[c.id]===c.d).length;
+  const m=L.filter(c=>{const x=(S.m[c.id]||[]).slice().sort().join();return x&&x===c.m.slice().sort().join()}).length;
+  return `<div class="score" role="status"><span class="sl">Ditt resultat</span><span><b>${k}</b> av ${K.length}<small>Del 1 · LP-beslut</small></span><span><b>${d}</b> av ${L.length}<small>Del 2 · diagnos</small></span><span><b>${m}</b> av ${L.length}<small>Del 2 · rätt analyser</small></span></div>`;
+}
 function rLikvor(){
   const c=L[il],d=S.d[c.id],m=S.m[c.id]||[];
-  let h=chips(L,il,x=>S.d[x.id]||(S.m[x.id]||[]).length);
-  h+=`<div class="card case"><div class="cl"><img class="pic" src="img/fall${c.id}.jpg" alt="" width="900" height="600"><h2>Fall ${c.id}</h2><p class="pt">${c.t}</p>
+  let h=(teach?score():'')+chips(L,il,x=>S.d[x.id]||(S.m[x.id]||[]).length);
+  h+=`<div class="card case"><div class="cl"><img class="pic" src="img/fall${c.id}.jpg" alt="" width="900" height="900"><h2>Fall ${c.id}</h2><p class="pt">${c.t}</p>
   <table><thead><tr><th>Analys</th><th>Värde</th><th>Ref</th></tr></thead><tbody>
   ${LABN.map((n,i)=>{const [v,p]=c.lab[i].split('|');return `<tr><td>${n[0]}</td><td class="v">${v} <span style="font-weight:400">${n[1]}</span></td><td class="r">${p?'P-glukos '+p:n[2]}</td></tr>`}).join('')}
   </tbody></table></div><div class="cr">
@@ -277,7 +305,10 @@ function rLikvor(){
   <p class="cnt">${m.length} av 3 valda</p>
   <p class="q">Anteckningar <span>(valfritt)</span></p>
   <textarea data-note="ln" placeholder="Tankar inför genomgången…">${esc(S.ln[c.id]||'')}</textarea>
-  <div class="fac"><h3>${ICO.ok}<span>Facit: ${DX.find(x=>x[0]===c.d)[1]} · Analyser ${c.m.join(', ')}</span></h3><p>${c.c}</p></div></div></div>
+  <div class="fac"><h3>${ICO.ok}<span>Facit: ${DX.find(x=>x[0]===c.d)[1]} · Analyser ${c.m.join(', ')}</span></h3>
+  <div class="kf">${keyFind(c).map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b><em>${r[2]}</em></div>`).join('')}</div>
+  <p class="gq">Glukoskvoten är normalt kring 0,6 och sjunker när P-glukos är högt. Som gräns för sänkt kvot används 0,4–0,5, inte ⅔. Lågt värde stödjer bakteriell genes men utesluter inte viral.</p>
+  <p><strong>Tolkning.</strong> ${c.tl}</p><p><strong>Utfall.</strong> ${c.c}</p></div></div></div>
   <div class="pager"><button data-step="-1" ${il?'':'disabled'}>${ICO.l}Föregående</button><button class="nx" ${il<L.length-1?'data-step="1"':'data-view="tolkning"'}>${il<L.length-1?'Nästa fall':'Tolkningsstöd'}${ICO.r}</button></div>`;
   main.innerHTML=h;
 }
@@ -297,7 +328,7 @@ function rTolk(){
   <p style="color:var(--mut);margin:16px 0 14px">Rutinanalyser. Leukocyter anges i ×10⁶/L.</p>
   <table class="stack"><thead><tr><th>Tillstånd</th><th>Leukocyter</th><th>Albumin</th><th>Glukos</th></tr></thead><tbody>
   ${R.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>
-  <p style="font-size:13px;color:var(--mut);margin:8px 0 0">Data från Internetmedicin.se</p>
+  <p style="font-size:13px;color:var(--mut);margin:8px 0 0">Data från Internetmedicin.se. Om glukos: i praktiken ligger likvor/P-glukos normalt kring 0,6, och kvoter ned mot 0,5 ses ofta utan bakteriell infektion – särskilt när P-glukos är förhöjt eller tagits vid en annan tidpunkt än LP.</p>
   ${fig('celltal','Celltal och glukoskvot')}${fig('ror','Klar, grumlig och blodtonad likvor',1)}</div>`;
 }
 
