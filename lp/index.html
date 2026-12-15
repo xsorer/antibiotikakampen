@@ -181,37 +181,32 @@ dialog .row .p{background:var(--pet);border-color:var(--pet);color:var(--bg)}
 {
 /* Bilder: lägg in data:-URI eller filnamn här när illustrationerna finns. Tomma platser visas inte. */
 const IMG={inklamning:'img/inklamning.jpg',fordrojd:'img/fordrojd.jpg',celltal:'img/celltal.jpg',ror:'img/ror.jpg',ryggsnitt:'img/ryggsnitt.jpg',meningit:'img/meningit.jpg'};
-const CODE='likvor';
+const STUDENT=true;
+const CODE='';
 
 const K=[
- {id:'A',t:'82-årig man inkommer medvetslös med feber 38,5. När du smärtstimulerar i käkvinkeln lyfter han högerhanden från underlaget och grimaserar.',a:'f',c:'Medvetslös – reagerar bara på smärtstimulering. Tänk också på hjärnblödning.'},
- {id:'B',t:'42-årig kvinna söker med hängande höger mungipa och kan inte stänga höger öga sedan två dagar. Hon är klar och vaken. Har även haft ont i vänster arm senaste veckan.',a:'a',c:'Perifer facialispares är <b>inte</b> en kontraindikation mot LP.'},
- {id:'C',t:'22-årig kvinna inkommer kraftigt allmänpåverkad med lågt blodtryck, feber och frossa. Hon är somnolent men tittar upp direkt när du tilltalar henne. Petekier över underbenen.',a:'a',c:'Det finns lång erfarenhet av LP vid septisk påverkan utan ökad risk. Praktiska LP-problem får dock aldrig fördröja övrig sepsisbehandling, inklusive antibiotika.'},
- {id:'D',t:'76-årig kvinna inkommer med förlamning i höger arm, svaghet i höger ben och svårt att hitta ord. Debuterade för 2 timmar sedan. Temp 38,1.',a:'n',c:'Akut debuterat fokalt bortfall (hemipares, afasi) för 2 timmar sedan – handläggs som misstänkt stroke. Låggradig feber räcker inte som skäl att misstänka CNS-infektion, så LP är inte aktuell.'},
- {id:'E',t:'52-årig man kommer med sin hustru. Han har själv svårt att minnas hur det varit senaste dagarna men hustrun berättar att han haft feber i 3 dagar och gradvis blivit allt tröttare, börjat sova långa stunder dagtid och säger ofta fel ord. Han är vaken men säger att det är år 1996 och tittar ut genom fönstret när du frågar var han befinner sig.',a:'a',c:'Enbart förvirring är inte ett fokalt bortfall.'},
- {id:'F',t:'69-årig kvinna med förmaksflimmer, hypertoni och diabetes. Behandlas med flera olika läkemedel, bland annat Eliquis. Hon har hög feber och huvudvärk, är trött och tagen samt något nackstel.',a:'f',c:'NOAK-behandling. LP efter utsättning av NOAK i 48 timmar. Vårdprogrammet för bakteriella CNS-infektioner anger dock 24 timmar vid normal njurfunktion – en bra diskussionspunkt.'}
+ {id:'A',t:'82-årig man inkommer medvetslös med feber 38,5. När du smärtstimulerar i käkvinkeln lyfter han högerhanden från underlaget och grimaserar.'},
+ {id:'B',t:'42-årig kvinna söker med hängande höger mungipa och kan inte stänga höger öga sedan två dagar. Hon är klar och vaken. Har även haft ont i vänster arm senaste veckan.'},
+ {id:'C',t:'22-årig kvinna inkommer kraftigt allmänpåverkad med lågt blodtryck, feber och frossa. Hon är somnolent men tittar upp direkt när du tilltalar henne. Petekier över underbenen.'},
+ {id:'D',t:'76-årig kvinna inkommer med förlamning i höger arm, svaghet i höger ben och svårt att hitta ord. Debuterade för 2 timmar sedan. Temp 38,1.'},
+ {id:'E',t:'52-årig man kommer med sin hustru. Han har själv svårt att minnas hur det varit senaste dagarna men hustrun berättar att han haft feber i 3 dagar och gradvis blivit allt tröttare, börjat sova långa stunder dagtid och säger ofta fel ord. Han är vaken men säger att det är år 1996 och tittar ut genom fönstret när du frågar var han befinner sig.'},
+ {id:'F',t:'69-årig kvinna med förmaksflimmer, hypertoni och diabetes. Behandlas med flera olika läkemedel, bland annat Eliquis. Hon har hög feber och huvudvärk, är trött och tagen samt något nackstel.'}
 ];
 const DX=[['A','Viral encefalit'],['B','Viral meningit'],['C','Bakteriell meningit (ej borrelia)'],['D','Neuroborrelios'],['E','Infektion utan CNS-engagemang']];
 const MB=[['A','Snabb-PCR för CNS-infektioner (14 agens)'],['B','PCR för 16S rRNA'],['C','Bakterieodling'],['D','Serologi för TBE'],['E','Serologi för borrelia'],['F','TB-odling'],['G','Ingen mikrobiologisk analys']];
 const L=[
- {id:1,tl:'Mononukleär pleocytos under 500, lätt förhöjt albumin och nästan normalt laktat talar för viral meningit. Patienten är klar och orienterad, alltså inget som talar för encefalit.',t:'Den första september söker en tidigare frisk 22-årig kvinna med svår huvudvärk och feber sedan 4 dagar. Inga andra symtom. Påtagligt ljuskänslig och svårt att böja huvudet mot bröstet. Klar och orienterad.',
-  lab:['404','75','<3','510','2,1','2,8|5,2'],d:'B',m:['A','D'],
-  c:'Patienten var positiv för HSV-2. Likvorodling gjordes inte. Fick peroral behandling med valaciklovir 2 g × 3 i väntan på PCR-svaret. Hade haft recidiverande herpes tidigare på olika ställen.'},
- {id:2,tl:'Kraftigt förhöjt albumin, mycket högt laktat och klart sänkt glukoskvot (0,20 – mycket lägre än vad det höga P-glukoset kan förklara) talar för bakteriell meningit – trots att mononukleära celler dominerar. Listeria kan ge en sådan bild, särskilt hos immunsupprimerade.',t:'Den 21 februari söker en 75-årig man som behandlas för myelom med cytostatika. Han har under gårdagen fått svår huvudvärk och hög feber. På akutmottagningen omtöcknad och högfebril.',
-  lab:['150','30','45','1800','11','2,1|10,7'],d:'C',m:['A','B','C'],
-  c:'Man kan även överväga TBE-serologi, men det kommer i fjärde hand.</p><p>Positiv för <i>Listeria</i> i 16S rRNA och växt av <i>Listeria</i> i både blod- och likvorodling.'},
- {id:3,tl:'Klassisk bakteriell bild: över 2500 neutrofila, kraftigt förhöjt albumin, förhöjt laktat och klart sänkt glukoskvot (0,26).',t:'Den 15 januari söker en 62-årig man på grund av hastigt påkommen feber och tilltagande huvudvärk sedan gårdagen. Illamående och har kräkts ett par gånger. Håller handen för ögonen för att slippa lampljuset och är mycket trött, svarar långsamt men adekvat.',
-  lab:['130','210','2600','1500','4,2','1,8|6,8'],d:'C',m:['A','B','C'],
-  c:'Växt av känsliga pneumokocker, positiv 16S rRNA.'},
- {id:4,tl:'Måttlig mononukleär pleocytos och lätt förhöjt laktat. Glukoskvoten 0,48 är ett gränsfall som inte ändrar bilden – det kliniska avgör: afasi, apraxi och dubbelseende tyder på encefalit. Sensommar och feber följt av neurologiska symtom – tänk TBE.',t:'Den 16 augusti kommer en tidigare frisk 35-årig man till akuten. Han svarar bara ”ja” på alla frågor du ställer. Medföljande anhörig berättar att han haft feber i en vecka och klagat över yrsel och dubbelseende de senaste två dagarna, men nu säger han bara enstaka ord och förstår inte hur man klär på sig eller öppnar en dörr.',
-  lab:['112','23','3','540','2,8','3,2|6,7'],d:'A',m:['A','D'],
-  c:'Positiv för TBE-IgM i likvor och serum. Negativ 16S rRNA och odling. Negativ borreliaserologi.'},
- {id:5,tl:'Uttalad mononukleär pleocytos och måttligt förhöjt albumin. Nattlig radikulär smärta i benet utan feber passar med neuroborrelios.',t:'Den 7 september söker en tidigare frisk 57-årig kvinna på grund av smärtor i vänster ben sedan några veckor. Smärtorna är värst på natten men blir lite bättre när hon går. Har gjort röntgen av knät som var normal och ultraljud av benet utan tecken på DVT.',
-  lab:['701','69','<3','910','3,4','3,3|5,7'],d:'D',m:['E'],
-  c:'Borrelia-IgG positiv i likvor med likvor/serumkvot >1,5 (614/200 AU/mL).'},
- {id:6,tl:'Normal likvor: inga celler och normalt albumin. Symtomen beror inte på en CNS-infektion.',t:'Den 7 maj söker en 38-årig kvinna med 4 dygns hög feber och svår huvudvärk som blir värre i starkt ljus. Generella muskelsmärtor och utstrålande smärtor mot båda låren. Vänster ansiktshalva ”känns konstig”.',
-  lab:['<3','<3','<3','180','1,3','2,8|5,1'],d:'E',m:['G'],
-  c:'Fortsatt hög feber i totalt 8 dygn. Fick finprickigt exantem och övergående trombocytopeni. Sannolikt virusinfektion. Hade röjt halm 2 veckor innan insjuknandet – sorkfeber?'}
+ {id:1,t:'Den första september söker en tidigare frisk 22-årig kvinna med svår huvudvärk och feber sedan 4 dagar. Inga andra symtom. Påtagligt ljuskänslig och svårt att böja huvudet mot bröstet. Klar och orienterad.',
+  lab:['404','75','<3','510','2,1','2,8|5,2']},
+ {id:2,t:'Den 21 februari söker en 75-årig man som behandlas för myelom med cytostatika. Han har under gårdagen fått svår huvudvärk och hög feber. På akutmottagningen omtöcknad och högfebril.',
+  lab:['150','30','45','1800','11','2,1|10,7']},
+ {id:3,t:'Den 15 januari söker en 62-årig man på grund av hastigt påkommen feber och tilltagande huvudvärk sedan gårdagen. Illamående och har kräkts ett par gånger. Håller handen för ögonen för att slippa lampljuset och är mycket trött, svarar långsamt men adekvat.',
+  lab:['130','210','2600','1500','4,2','1,8|6,8']},
+ {id:4,t:'Den 16 augusti kommer en tidigare frisk 35-årig man till akuten. Han svarar bara ”ja” på alla frågor du ställer. Medföljande anhörig berättar att han haft feber i en vecka och klagat över yrsel och dubbelseende de senaste två dagarna, men nu säger han bara enstaka ord och förstår inte hur man klär på sig eller öppnar en dörr.',
+  lab:['112','23','3','540','2,8','3,2|6,7']},
+ {id:5,t:'Den 7 september söker en tidigare frisk 57-årig kvinna på grund av smärtor i vänster ben sedan några veckor. Smärtorna är värst på natten men blir lite bättre när hon går. Har gjort röntgen av knät som var normal och ultraljud av benet utan tecken på DVT.',
+  lab:['701','69','<3','910','3,4','3,3|5,7']},
+ {id:6,t:'Den 7 maj söker en 38-årig kvinna med 4 dygns hög feber och svår huvudvärk som blir värre i starkt ljus. Generella muskelsmärtor och utstrålande smärtor mot båda låren. Vänster ansiktshalva ”känns konstig”.',
+  lab:['<3','<3','<3','180','1,3','2,8|5,1']}
 ];
 const LABN=[['CSV-lymfocyter','×10⁶/L','<3'],['CSV-monocyter','×10⁶/L','<3'],['CSV-neutrofila','×10⁶/L','<3'],['CSV-albumin','mg/L','<320'],['CSV-laktat','mmol/L','0,5–1,8'],['CSV-glukos','mmol/L','>⅔ av P-glukos']];
 
@@ -219,7 +214,7 @@ const KEY='lp-moment-v1';
 let S={k:{},kn:{},d:{},m:{},ln:{}};
 try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let teach=false;try{teach=localStorage.getItem(KEY+'-t')==='1'}catch(e){}
+let teach=false;try{teach=!STUDENT&&localStorage.getItem(KEY+'-t')==='1'}catch(e){}
 let view='kontra',ik=0,il=0,stor=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fig=(k,cap,n)=>IMG[k]?`<figure class="fig${n?' n':''}"><img src="${IMG[k]}" alt="${esc(cap)}" loading="lazy"><figcaption>${cap}</figcaption></figure>`:'';
@@ -268,7 +263,7 @@ function rKontra(){
    <div class="opts big">${o('a','Akut LP')}${o('f','Fördröjd LP')}${o('n','Avstå helt')}</div>
    <p class="q">Varför? <span>(valfritt)</span></p>
    <textarea data-note="kn" placeholder="Din motivering…">${esc(S.kn[c.id]||'')}</textarea>
-   <div class="fac"><h3>${ICO.ok}Facit: ${({a:'Akut LP',f:'Fördröjd LP',n:'Avstå helt'})[c.a]}</h3><p>${c.c}</p></div></div></div>
+   ${teach?`<div class="fac"><h3>${ICO.ok}Facit: ${({a:'Akut LP',f:'Fördröjd LP',n:'Avstå helt'})[c.a]}</h3><p>${c.c}</p></div>`:''}</div></div>
    <div class="pager"><button data-step="-1" ${ik?'':'disabled'}>${ICO.l}Föregående</button>${ik<K.length-1||teach?`<button class="nx" data-step="1">${ik<K.length-1?'Nästa fall':'Genomgång'}${ICO.r}</button>`:`<button class="nx" data-view="likvor">Till del 2${ICO.r}</button>`}</div>`;
   main.innerHTML=h;
 }
@@ -301,28 +296,21 @@ function rLikvor(){
   <p class="q">1. Vilken diagnos har patienten?</p>
   <div class="opts">${DX.map(([k,t])=>{const ok=c.d===k,mine=d===k;return `<button class="opt ${ok?'ok':mine?'miss':''}" data-d="${k}" aria-pressed="${mine}"><b>${k}</b><span class="tx">${t}</span>${tag(ok,mine)}</button>`}).join('')}</div>
   <p class="q">2. Vilka mikrobiologiska analyser vill du göra på likvorn? <span>Välj högst 3</span></p>
-  <div class="opts">${MB.map(([k,t])=>{const ok=c.m.includes(k),mine=m.includes(k);return `<button class="opt ${ok?'ok':mine?'miss':''}" data-m="${k}" aria-pressed="${mine}"><b>${k}</b><span class="tx">${t}</span>${tag(ok,mine)}</button>`}).join('')}</div>
+  <div class="opts">${MB.map(([k,t])=>{const ok=(c.m||[]).includes(k),mine=m.includes(k);return `<button class="opt ${ok?'ok':mine?'miss':''}" data-m="${k}" aria-pressed="${mine}"><b>${k}</b><span class="tx">${t}</span>${tag(ok,mine)}</button>`}).join('')}</div>
   <p class="cnt">${m.length} av 3 valda</p>
   <p class="q">Anteckningar <span>(valfritt)</span></p>
   <textarea data-note="ln" placeholder="Tankar inför genomgången…">${esc(S.ln[c.id]||'')}</textarea>
-  <div class="fac"><h3>${ICO.ok}<span>Facit: ${DX.find(x=>x[0]===c.d)[1]} · Analyser ${c.m.join(', ')}</span></h3>
+  ${teach?`<div class="fac"><h3>${ICO.ok}<span>Facit: ${DX.find(x=>x[0]===c.d)[1]} · Analyser ${c.m.join(', ')}</span></h3>
   <div class="kf">${keyFind(c).map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b><em>${r[2]}</em></div>`).join('')}</div>
   <p class="gq">Glukoskvoten är normalt kring 0,6 och sjunker när P-glukos är högt. Som gräns för sänkt kvot används 0,4–0,5, inte ⅔. Lågt värde stödjer bakteriell genes men utesluter inte viral.</p>
-  <p><strong>Tolkning.</strong> ${c.tl}</p><p><strong>Utfall.</strong> ${c.c}</p></div></div></div>
+  <p><strong>Tolkning.</strong> ${c.tl}</p><p><strong>Utfall.</strong> ${c.c}</p></div>`:''}</div></div>
   <div class="pager"><button data-step="-1" ${il?'':'disabled'}>${ICO.l}Föregående</button><button class="nx" ${il<L.length-1?'data-step="1"':'data-view="tolkning"'}>${il<L.length-1?'Nästa fall':'Tolkningsstöd'}${ICO.r}</button></div>`;
   main.innerHTML=h;
 }
 
 function rTolk(){
   if(!teach){main.innerHTML=`<div class="card lock"><div style="font-size:36px;color:var(--pet)">${ICO.lock}</div><h2 style="margin-top:10px">Tolkningsstödet visas vid genomgången</h2><p>Försök först tolka fallen själv. Tabellen öppnas när läraren går igenom svaren.</p></div>`;return}
-  const R=[['Normal likvor','<3 neutrofila, <3 monocyter och <3 lymfocyter','Normalt (åldersberoende)','>⅔ av P-glukos'],
-   ['Bakteriell meningit','>500, dominans neutrofila','Kraftigt förhöjt','Sänkt'],
-   ['Viral meningit','>5, dominans lymfocyter/monocyter','Lätt–måttligt förhöjt','Normalt'],
-   ['Borrelia','>5, dominans lymfocyter/monocyter','Lätt–måttligt förhöjt','Normalt'],
-   ['Encefalit','>5, dominans lymfocyter/monocyter','Lätt–måttligt förhöjt','Normalt'],
-   ['Stickblödning','Ca 1/1000 röda','Normalt','Normalt'],
-   ['Subaraknoidalblödning','>1/1000 röda','Lätt–måttligt förhöjt','Normalt'],
-   ['Neurologiska sjukdomar','Normalt (<100)','Normalt–lätt (måttligt) förhöjt','Normalt']];
+  const R=[];
   main.innerHTML=`<div class="card"><h2>Tolkning av likvoranalyser</h2>
   ${fig('meningit','Meningit – inflammation i hjärnhinnorna med celler i likvorn')}
   <p style="color:var(--mut);margin:16px 0 14px">Rutinanalyser. Leukocyter anges i ×10⁶/L.</p>
@@ -333,6 +321,7 @@ function rTolk(){
 }
 
 function render(){
+  if(STUDENT){document.getElementById('tch').hidden=true;document.getElementById('t-tolkning').hidden=true;document.querySelector('nav .wrap').style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if(view==='tolkning')view='kontra'}
   document.body.classList.toggle('teach',teach);
   document.getElementById('lockt').textContent='Stöd';
   document.getElementById('locks').innerHTML=teach?'Tolkningstabell':ICO.lock+'Vid genomgång';
