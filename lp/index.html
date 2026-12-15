@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumbalpunktion – fallövning</title>
+<meta name="claude:search" content="Interaktiv fallövning om lumbalpunktion för läkarstudenter. Studenten tar ställning till akut LP, fördröjd LP eller att avstå i sex fall och tolkar likvoranalyser i sex fall med diagnos- och analysval. Svaren sparas i mobilen, och ett lärarläge visar facit och ett tolkningsstöd. Ren, klinisk mobilsida i petrolblått med medicinska linjeillustrationer och ett storskärmsläge för projektor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a20);--soft:light-dark(#f2f7f9,#13262e);--line:light-dark(#d9e4e8,#24404b);--ink:light-dark(#10232b,#e6f0f3);--mut:light-dark(#4f6670,#9db4bd);--pet:light-dark(#1f6f8b,#5bb4d3);--petd:#1f6f8b;--cor:light-dark(#c9573c,#f0917a);--ok:light-dark(#2e7d5b,#6fcf9f);--okbg:light-dark(#e6f4ec,#163428);--corbg:light-dark(#fbece7,#3a211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pet);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+::selection{background:light-dark(#cfe6ee,#24546a)}
+textarea{caret-color:var(--pet)}
+.ic{width:1em;height:1em;flex:none;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--petd);color:#fff}
+header .wrap{display:grid;gap:18px;align-items:center;padding-top:28px;padding-bottom:24px}
+@media(min-width:760px){header .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-top:40px;padding-bottom:40px}}
+header h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.01em}
+header p{margin:10px 0 0;color:#dcf0f6;max-width:34ch;font-size:17px}
+#hero{width:100%;height:auto;max-height:min(42vh,320px);object-fit:contain;display:block;border-radius:16px;background:#fff;box-shadow:0 10px 30px -12px rgb(0 0 0/.35)}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Lumbalpunktion</h1>
+      <p>Ska du sticka – och vad visar likvorn? Ta ett fall i taget och välj dina svar.</p>
+    </div>
+    <img id="hero" src="img/hero.jpg" alt="Lumbalpunktion i sidoläge med förstoring av nålen mellan ländkotorna" width="1400" height="933">
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:8px;padding-bottom:8px}
+nav button{min-height:48px;border:0;border-radius:10px;background:none;padding:6px 8px;font-weight:600;color:var(--mut);transition:background .15s,color .15s}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{background:var(--soft);color:var(--pet)}
+nav button small{display:flex;justify-content:center;align-items:center;gap:4px;font-weight:500;font-size:13px}
+@media(max-width:480px){nav button small{display:none}nav button{font-size:15px}}
+#teachflag{display:none;background:var(--cor);color:#fff;font-size:13px;text-align:center;padding:4px}
+body.teach #teachflag{display:block}
+</style>
+<div id="teachflag">Lärarläge – facit visas</div>
+<nav>
+  <div class="wrap" role="tablist">
+    <button role="tab" id="t-kontra" data-v="kontra">Del 1 · LP?<small>Akut, fördröjd eller avstå</small></button>
+    <button role="tab" id="t-likvor" data-v="likvor">Del 2 · Likvor<small>Tolka analyserna</small></button>
+    <button role="tab" id="t-tolkning" data-v="tolkning"><span id="lockt"></span><small id="locks"></small></button>
+  </div>
+</nav>
+
+<style>
+main.wrap{padding-top:28px;padding-bottom:48px}
+@media(min-width:1000px){.wrap{max-width:1180px}
+ .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start;padding:28px}
+ .case .cl{position:sticky;top:84px}
+ .case .cr>.q:first-child{margin-top:0}}
+#big{display:none}
+@media(min-width:900px){#big{display:inline-flex}}
+body.stor header,body.stor footer,body.stor #teachflag{display:none}
+body.stor .wrap{max-width:1600px}
+body.stor main{zoom:1.18}
+body.stor .pic{max-height:300px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.chips .pos{margin-inline-start:auto;font-size:14px;color:var(--mut)}
+.chips #big{width:auto;height:40px;white-space:nowrap;align-items:center;gap:6px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;color:var(--mut)}
+.chips #big:hover{color:var(--pet);border-color:var(--pet)}
+.chips button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-weight:600;transition:border-color .15s}
+.chips button:hover{border-color:var(--pet)}
+.chips button.done{border-color:var(--pet);color:var(--pet);background:var(--soft)}
+.chips button[aria-current=true]{background:var(--pet);border-color:var(--pet);color:var(--bg)}
+.chips button.sum{width:auto;border-radius:22px;padding:0 14px}
+.card{background:var(--soft);border-radius:18px;padding:20px}
+.card h2{font-size:30px;margin-bottom:8px}
+.pic{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;background:#fff;border-radius:12px;margin-bottom:18px}
+.pt{font-size:17px;margin:0 0 20px;max-width:68ch}
+.q{font-weight:600;margin:26px 0 10px}
+.q span{font-weight:400;color:var(--mut);font-size:14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;min-height:50px;width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:light-dark(#9fc3d0,#3d6a7c)}
+.opt .tx{flex:1}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--pet)}
+.opt[aria-pressed=true] b{background:var(--pet);color:var(--bg)}
+.opt .tag{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;white-space:nowrap}
+.big{grid-template-columns:repeat(3,minmax(0,1fr))}
+.big .opt{justify-content:center;text-align:center;min-height:72px;font-weight:600;font-size:17px;flex-direction:column;gap:4px;padding:10px 6px}
+.big .opt .tx{flex:none}
+@media(max-width:420px){.big .opt{font-size:15px}}
+.big .opt .tag{margin:0}
+body.teach .opt.ok{border-color:var(--ok);background:var(--okbg)}
+body.teach .opt.ok .tag{color:var(--ok)}
+body.teach .opt.miss{border-color:var(--cor);background:var(--corbg)}
+body.teach .opt.miss .tag{color:var(--cor)}
+.cnt{font-size:14px;color:var(--mut);margin:10px 0 0}
+textarea{display:block;width:100%;min-height:76px;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+.fac{display:none;margin-top:24px;border:2px solid var(--ok);background:var(--okbg);border-radius:14px;padding:16px 18px}
+body.teach .fac{display:block}
+.fac h3{display:flex;gap:8px;align-items:center;font-size:18px;color:var(--ok);margin-bottom:8px;line-height:1.25}
+.fac p{margin:0 0 8px}.fac p:last-child{margin:0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.pager button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:600;transition:filter .15s}
+.pager button:hover{filter:brightness(.96)}
+.pager button.nx{background:var(--pet);border-color:var(--pet);color:var(--bg)}
+.pager button:disabled{visibility:hidden}
+table{width:100%;border-collapse:collapse;background:var(--bg);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:600;color:var(--mut);background:var(--bg)}
+td.v{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.r{font-variant-numeric:tabular-nums}
+td.r{color:var(--mut);white-space:nowrap}
+.fig{margin:16px 0 0}.fig img{width:100%;height:auto;display:block;border-radius:12px;background:#fff}.fig.n img{max-width:420px;margin:0 auto}
+.fig figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.list{margin:0;padding-inline-start:20px}.list li{margin:6px 0}
+.lock{text-align:center;padding:40px 20px}
+.lock p{color:var(--mut);max-width:40ch;margin:10px auto 0}
+.steps{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 12px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--pet);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:14px}
+.sec{margin-top:24px}
+.sec h3{font-size:20px;margin-bottom:8px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px}.card{padding:16px;border-radius:14px}}
+</style>
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;padding-inline:16px;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:28px}
+footer button{min-height:44px;border:0;background:none;color:var(--mut);text-decoration:underline;padding:0 4px}
+dialog{border:0;border-radius:16px;padding:20px;max-width:340px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog h3{font-size:20px;margin-bottom:10px}
+dialog input{width:100%;font:16px inherit;font-family:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+dialog .row button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:600}
+dialog .row .p{background:var(--pet);border-color:var(--pet);color:var(--bg)}
+#err{color:var(--cor);font-size:14px;min-height:20px;margin:6px 0 0}
+</style>
+<footer>
+  <div class="wrap">
+    <span>Dina svar sparas bara i den här mobilen.</span>
+    <span><button id="clr">Rensa mina svar</button><button id="tch">Lärarläge</button></span>
+  </div>
+</footer>
+<dialog id="dlgT">
+  <h3 id="dTt">Lärarläge</h3>
+  <div id="dTb"><p style="margin:0 0 10px">Ange koden för att visa facit och tolkningsstöd.</p><input id="code" autocomplete="off" aria-label="Kod"><p id="err"></p></div>
+  <div class="row"><button id="tNo">Avbryt</button><button class="p" id="tOk">Visa facit</button></div>
+</dialog>
+<dialog id="dlgC">
+  <h3>Rensa alla svar?</h3>
+  <p style="margin:0">Alla dina val och anteckningar i den här mobilen tas bort.</p>
+  <div class="row"><button id="cNo">Avbryt</button><button class="p" id="cOk">Rensa</button></div>
+</dialog>
+
+<script>
+{
+/* Bilder: lägg in data:-URI eller filnamn här när illustrationerna finns. Tomma platser visas inte. */
+const IMG={inklamning:'img/inklamning.jpg',fordrojd:'img/fordrojd.jpg',celltal:'img/celltal.jpg',ror:'img/ror.jpg',ryggsnitt:'img/ryggsnitt.jpg',meningit:'img/meningit.jpg'};
+const CODE='likvor';
+
+const K=[
+ {id:'A',t:'82-årig man inkommer medvetslös med feber 38,5. När du smärtstimulerar i käkvinkeln lyfter han högerhanden från underlaget och grimaserar.',a:'f',c:'Medvetslös – reagerar bara på smärtstimulering. Tänk också på hjärnblödning.'},
+ {id:'B',t:'42-årig kvinna söker med hängande höger mungipa och kan inte stänga höger öga sedan två dagar. Hon är klar och vaken. Har även haft ont i vänster arm senaste veckan.',a:'a',c:'Perifer facialispares är <b>inte</b> en kontraindikation mot LP.'},
+ {id:'C',t:'22-årig kvinna inkommer kraftigt allmänpåverkad med lågt blodtryck, feber och frossa. Hon är somnolent men tittar upp direkt när du tilltalar henne. Petekier över underbenen.',a:'a',c:'Det finns lång erfarenhet av LP vid septisk påverkan utan ökad risk. Praktiska LP-problem får dock aldrig fördröja övrig sepsisbehandling, inklusive antibiotika.'},
+ {id:'D',t:'76-årig kvinna inkommer med förlamning i höger arm, svaghet i höger ben och svårt att hitta ord. Debuterade för 2 timmar sedan. Temp 38,1.',a:'f',c:'Fokalt neurologiskt bortfall (hemipares, afasi). Tänk stroke.'},
+ {id:'E',t:'52-årig man kommer med sin hustru. Han har själv svårt att minnas hur det varit senaste dagarna men hustrun berättar att han haft feber i 3 dagar och gradvis blivit allt tröttare, börjat sova långa stunder dagtid och säger ofta fel ord. Han är vaken men säger att det är år 1996 och tittar ut genom fönstret när du frågar var han befinner sig.',a:'a',c:'Enbart förvirring är inte ett fokalt bortfall.'},
+ {id:'F',t:'69-årig kvinna med förmaksflimmer, hypertoni och diabetes. Behandlas med flera olika läkemedel, bland annat Eliquis. Hon har hög feber och huvudvärk, är trött och tagen samt något nackstel.',a:'f',c:'NOAK-behandling. LP efter utsättning av NOAK i 48 timmar. Vårdprogrammet för bakteriella CNS-infektioner anger dock 24 timmar vid normal njurfunktion – en bra diskussionspunkt.'}
+];
+const DX=[['A','Viral encefalit'],['B','Viral meningit'],['C','Bakteriell meningit (ej borrelia)'],['D','Neuroborrelios'],['E','Infektion utan CNS-engagemang']];
+const MB=[['A','Snabb-PCR för CNS-infektioner (14 agens)'],['B','PCR för 16S rRNA'],['C','Bakterieodling'],['D','Serologi för TBE'],['E','Serologi för borrelia'],['F','TB-odling'],['G','Ingen mikrobiologisk analys']];
+const L=[
+ {id:1,t:'Den första september söker en tidigare frisk 22-årig kvinna med svår huvudvärk och feber sedan 4 dagar. Inga andra symtom. Påtagligt ljuskänslig och svårt att böja huvudet mot bröstet. Klar och orienterad.',
+  lab:['404','75','<3','510','2,1','2,8|5,2'],d:'B',m:['A','D'],
+  c:'Patienten var positiv för HSV-2. Likvorodling gjordes inte. Fick peroral behandling med valaciklovir 2 g × 3 i väntan på PCR-svaret. Hade haft recidiverande herpes tidigare på olika ställen.'},
+ {id:2,t:'Den 21 februari söker en 75-årig man som behandlas för myelom med cytostatika. Han har under gårdagen fått svår huvudvärk och hög feber. På akutmottagningen omtöcknad och högfebril.',
+  lab:['150','30','45','1800','11','2,1|10,7'],d:'C',m:['A','B','C'],
+  c:'Man kan även överväga TBE-serologi, men det kommer i fjärde hand.</p><p>Positiv för <i>Listeria</i> i 16S rRNA och växt av <i>Listeria</i> i både blod- och likvorodling.'},
+ {id:3,t:'Den 15 januari söker en 62-årig man på grund av hastigt påkommen feber och tilltagande huvudvärk sedan gårdagen. Illamående och har kräkts ett par gånger. Håller handen för ögonen för att slippa lampljuset och är mycket trött, svarar långsamt men adekvat.',
+  lab:['130','210','2600','1500','4,2','1,8|6,8'],d:'C',m:['A','B','C'],
+  c:'Växt av känsliga pneumokocker, positiv 16S rRNA.'},
+ {id:4,t:'Den 16 augusti kommer en tidigare frisk 35-årig man till akuten. Han svarar bara ”ja” på alla frågor du ställer. Medföljande anhörig berättar att han haft feber i en vecka och klagat över yrsel och dubbelseende de senaste två dagarna, men nu säger han bara enstaka ord och förstår inte hur man klär på sig eller öppnar en dörr.',
+  lab:['112','23','3','540','2,8','3,2|6,7'],d:'A',m:['A','D'],
+  c:'Positiv för TBE-IgM i likvor och serum. Negativ 16S rRNA och odling. Negativ borreliaserologi.'},
+ {id:5,t:'Den 7 september söker en tidigare frisk 57-årig kvinna på grund av smärtor i vänster ben sedan några veckor. Smärtorna är värst på natten men blir lite bättre när hon går. Har gjort röntgen av knät som var normal och ultraljud av benet utan tecken på DVT.',
+  lab:['701','69','<3','910','3,4','3,3|5,7'],d:'D',m:['E'],
+  c:'Borrelia-IgG positiv i likvor med likvor/serumkvot >1,5 (614/200 AU/mL).'},
+ {id:6,t:'Den 7 maj söker en 38-årig kvinna med 4 dygns hög feber och svår huvudvärk som blir värre i starkt ljus. Generella muskelsmärtor och utstrålande smärtor mot båda låren. Vänster ansiktshalva ”känns konstig”.',
+  lab:['<3','<3','<3','180','1,3','2,8|5,1'],d:'E',m:['G'],
+  c:'Fortsatt hög feber i totalt 8 dygn. Fick finprickigt exantem och övergående trombocytopeni. Sannolikt virusinfektion. Hade röjt halm 2 veckor innan insjuknandet – sorkfeber?'}
+];
+const LABN=[['CSV-lymfocyter','×10⁶/L','<3'],['CSV-monocyter','×10⁶/L','<3'],['CSV-neutrofila','×10⁶/L','<3'],['CSV-albumin','mg/L','<320'],['CSV-laktat','mmol/L','0,5–1,8'],['CSV-glukos','mmol/L','>⅔ av P-glukos']];
+
+const KEY='lp-moment-v1';
+let S={k:{},kn:{},d:{},m:{},ln:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let teach=false;try{teach=localStorage.getItem(KEY+'-t')==='1'}catch(e){}
+let view='kontra',ik=0,il=0,stor=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fig=(k,cap,n)=>IMG[k]?`<figure class="fig${n?' n':''}"><img src="${IMG[k]}" alt="${esc(cap)}" loading="lazy"><figcaption>${cap}</figcaption></figure>`:'';
+const main=document.getElementById('main');
+const ICO={ok:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',l:'<svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',max:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',min:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',lock:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+
+function chips(arr,cur,doneFn,extra){
+  const pos=cur<arr.length?`<span class="pos">Fall ${cur+1} av ${arr.length}</span>`:'';
+  const big=`<button id="big" type="button" data-big="1">${stor?ICO.min:ICO.max}${stor?'Avsluta storskärm':'Storskärm'}</button>`;
+  return `<div class="chips">${arr.map((x,i)=>`<button data-go="${i}" class="${doneFn(x)?'done':''}" aria-current="${i===cur}" aria-label="Fall ${x.id}">${x.id}</button>`).join('')}${extra||''}${pos}${big}</div>`;
+}
+function tag(ok,mine){return !teach?'':ok?`<span class="tag">${ICO.ok}Rätt svar</span>`:mine?'<span class="tag">Ditt val</span>':''}
+
+function rKontra(){
+  const sumOn=teach&&ik===K.length;
+  let h=chips(K,ik,x=>S.k[x.id],teach?`<button class="sum" data-go="${K.length}" aria-current="${sumOn}">Genomgång</button>`:'');
+  if(sumOn){
+    h+=`<div class="card"><h2>Kontraindikationer mot akut LP</h2>
+    <ul class="list">
+      <li>Medvetslös patient – RLS 4 eller högre, GCS 8 eller lägre – eller snabbt sjunkande medvetandegrad</li>
+      <li>Misstanke om fokal expansiv process, inklusive hjärnabscess</li>
+      <li>Hemipares och andra fokala neurologiska symtom</li>
+      <li>Pågående epileptiska kramper</li>
+      <li>Hudinfektion på stickstället</li>
+      <li>Blödnings- eller koagulationsrubbning på grund av läkemedel eller kronisk sjukdom: PK &gt;1,7 vid misstänkt bakteriell meningit, annars PK &gt;1,4. TPK &lt;30. Ingen LP vid NOAK-behandling.</li>
+    </ul>
+    ${fig('inklamning','Risk för inklämning vid expansiv process',1)}
+    <div class="sec"><h3>Principen för fördröjd LP</h3>
+    <ol class="steps">
+      <li>Blododling</li>
+      <li>Behandling som vid bakteriell meningit, inklusive kortison – utan fördröjning</li>
+      <li>Klinisk stabilisering, DT hjärna och vid behov epilepsibehandling</li>
+      <li>Antikoagulantia utsatta tillräckligt länge eller reverserade</li>
+      <li>LP när tillståndet är stabiliserat och undersökningarna är gjorda</li>
+    </ol>
+    ${fig('fordrojd','Principen för fördröjd lumbalpunktion')}</div>
+    <div class="sec"><h3>Stickstället</h3><p style="margin:0">Ryggmärgen slutar i conus medullaris i höjd med L1–L2. Nedanför finns bara cauda equina, som glider undan nålen – därför sticker vi i L3–L4 eller L4–L5.</p>
+    ${fig('ryggsnitt','Sagittalsnitt av ländryggen med nålen i subaraknoidalrummet')}</div></div>
+    <div class="pager"><button data-step="-1">${ICO.l}Fall F</button><button disabled></button></div>`;
+    main.innerHTML=h;return;
+  }
+  const c=K[ik],v=S.k[c.id];
+  const o=(val,lab)=>{const ok=c.a===val,mine=v===val;return `<button class="opt ${ok?'ok':mine?'miss':''}" data-k="${val}" aria-pressed="${mine}"><span class="tx">${lab}</span>${tag(ok,mine)}</button>`};
+  h+=`<div class="card case"><div class="cl"><img class="pic" src="img/fall${c.id}.jpg" alt="" width="900" height="600"><h2>Fall ${c.id}</h2><p class="pt">${c.t}</p></div><div class="cr">
+   <p class="q">Vill du göra akut lumbalpunktion, fördröjd lumbalpunktion eller avstå helt?</p>
+   <div class="opts big">${o('a','Akut LP')}${o('f','Fördröjd LP')}${o('n','Avstå helt')}</div>
+   <p class="q">Varför? <span>(valfritt)</span></p>
+   <textarea data-note="kn" placeholder="Din motivering…">${esc(S.kn[c.id]||'')}</textarea>
+   <div class="fac"><h3>${ICO.ok}Facit: ${({a:'Akut LP',f:'Fördröjd LP',n:'Avstå helt'})[c.a]}</h3><p>${c.c}</p></div></div></div>
+   <div class="pager"><button data-step="-1" ${ik?'':'disabled'}>${ICO.l}Föregående</button>${ik<K.length-1||teach?`<button class="nx" data-step="1">${ik<K.length-1?'Nästa fall':'Genomgång'}${ICO.r}</button>`:`<button class="nx" data-view="likvor">Till del 2${ICO.r}</button>`}</div>`;
+  main.innerHTML=h;
+}
+
+function rLikvor(){
+  const c=L[il],d=S.d[c.id],m=S.m[c.id]||[];
+  let h=chips(L,il,x=>S.d[x.id]||(S.m[x.id]||[]).length);
+  h+=`<div class="card case"><div class="cl"><img class="pic" src="img/fall${c.id}.jpg" alt="" width="900" height="600"><h2>Fall ${c.id}</h2><p class="pt">${c.t}</p>
+  <table><thead><tr><th>Analys</th><th>Värde</th><th>Ref</th></tr></thead><tbody>
+  ${LABN.map((n,i)=>{const [v,p]=c.lab[i].split('|');return `<tr><td>${n[0]}</td><td class="v">${v} <span style="font-weight:400">${n[1]}</span></td><td class="r">${p?'P-glukos '+p:n[2]}</td></tr>`}).join('')}
+  </tbody></table></div><div class="cr">
+  <p class="q">1. Vilken diagnos har patienten?</p>
+  <div class="opts">${DX.map(([k,t])=>{const ok=c.d===k,mine=d===k;return `<button class="opt ${ok?'ok':mine?'miss':''}" data-d="${k}" aria-pressed="${mine}"><b>${k}</b><span class="tx">${t}</span>${tag(ok,mine)}</button>`}).join('')}</div>
+  <p class="q">2. Vilka mikrobiologiska analyser vill du göra på likvorn? <span>Välj högst 3</span></p>
+  <div class="opts">${MB.map(([k,t])=>{const ok=c.m.includes(k),mine=m.includes(k);return `<button class="opt ${ok?'ok':mine?'miss':''}" data-m="${k}" aria-pressed="${mine}"><b>${k}</b><span class="tx">${t}</span>${tag(ok,mine)}</button>`}).join('')}</div>
+  <p class="cnt">${m.length} av 3 valda</p>
+  <p class="q">Anteckningar <span>(valfritt)</span></p>
+  <textarea data-note="ln" placeholder="Tankar inför genomgången…">${esc(S.ln[c.id]||'')}</textarea>
+  <div class="fac"><h3>${ICO.ok}<span>Facit: ${DX.find(x=>x[0]===c.d)[1]} · Analyser ${c.m.join(', ')}</span></h3><p>${c.c}</p></div></div></div>
+  <div class="pager"><button data-step="-1" ${il?'':'disabled'}>${ICO.l}Föregående</button><button class="nx" ${il<L.length-1?'data-step="1"':'data-view="tolkning"'}>${il<L.length-1?'Nästa fall':'Tolkningsstöd'}${ICO.r}</button></div>`;
+  main.innerHTML=h;
+}
+
+function rTolk(){
+  if(!teach){main.innerHTML=`<div class="card lock"><div style="font-size:36px;color:var(--pet)">${ICO.lock}</div><h2 style="margin-top:10px">Tolkningsstödet visas vid genomgången</h2><p>Försök först tolka fallen själv. Tabellen öppnas när läraren går igenom svaren.</p></div>`;return}
+  const R=[['Normal likvor','<3 neutrofila, <3 monocyter och <3 lymfocyter','Normalt (åldersberoende)','>⅔ av P-glukos'],
+   ['Bakteriell meningit','>500, dominans neutrofila','Kraftigt förhöjt','Sänkt'],
+   ['Viral meningit','>5, dominans lymfocyter/monocyter','Lätt–måttligt förhöjt','Normalt'],
+   ['Borrelia','>5, dominans lymfocyter/monocyter','Lätt–måttligt förhöjt','Normalt'],
+   ['Encefalit','>5, dominans lymfocyter/monocyter','Lätt–måttligt förhöjt','Normalt'],
+   ['Stickblödning','Ca 1/1000 röda','Normalt','Normalt'],
+   ['Subaraknoidalblödning','>1/1000 röda','Lätt–måttligt förhöjt','Normalt'],
+   ['Neurologiska sjukdomar','Normalt (<100)','Normalt–lätt (måttligt) förhöjt','Normalt']];
+  main.innerHTML=`<div class="card"><h2>Tolkning av likvoranalyser</h2>
+  ${fig('meningit','Meningit – inflammation i hjärnhinnorna med celler i likvorn')}
+  <p style="color:var(--mut);margin:16px 0 14px">Rutinanalyser. Leukocyter anges i ×10⁶/L.</p>
+  <table class="stack"><thead><tr><th>Tillstånd</th><th>Leukocyter</th><th>Albumin</th><th>Glukos</th></tr></thead><tbody>
+  ${R.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>
+  <p style="font-size:13px;color:var(--mut);margin:8px 0 0">Data från Internetmedicin.se</p>
+  ${fig('celltal','Celltal och glukoskvot')}${fig('ror','Klar, grumlig och blodtonad likvor',1)}</div>`;
+}
+
+function render(){
+  document.body.classList.toggle('teach',teach);
+  document.getElementById('lockt').textContent='Stöd';
+  document.getElementById('locks').innerHTML=teach?'Tolkningstabell':ICO.lock+'Vid genomgång';
+  document.getElementById('tch').textContent=teach?'Lämna lärarläge':'Lärarläge';
+  for(const b of document.querySelectorAll('nav [data-v]'))b.setAttribute('aria-selected',b.dataset.v===view);
+  if(!teach&&ik>=K.length)ik=K.length-1;
+  ({kontra:rKontra,likvor:rLikvor,tolkning:rTolk})[view]();
+}
+function go(v,top){view=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();if(top)window.scrollTo({top:document.querySelector('nav').offsetTop});}
+
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v,true)});
+main.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.big){setStor(!stor);return}
+  if(b.dataset.go!=null){view==='kontra'?ik=+b.dataset.go:il=+b.dataset.go;render();return}
+  if(b.dataset.step){const s=+b.dataset.step;if(view==='kontra')ik=Math.max(0,Math.min(K.length-(teach?0:1),ik+s));else il=Math.max(0,Math.min(L.length-1,il+s));render();window.scrollTo({top:document.querySelector('nav').offsetTop});return}
+  if(b.dataset.view){go(b.dataset.view,true);return}
+  if(b.dataset.k){const id=K[ik].id;S.k[id]=S.k[id]===b.dataset.k?undefined:b.dataset.k;save();render();return}
+  if(b.dataset.d){const id=L[il].id;S.d[id]=S.d[id]===b.dataset.d?undefined:b.dataset.d;save();render();return}
+  if(b.dataset.m){const id=L[il].id,k=b.dataset.m;let m=S.m[id]||[];
+    if(m.includes(k))m=m.filter(x=>x!==k);
+    else if(k==='G')m=['G'];
+    else{m=m.filter(x=>x!=='G');if(m.length>=3)return;m.push(k)}
+    S.m[id]=m;save();render();}
+});
+main.addEventListener('input',e=>{const t=e.target;if(t.dataset.note){const id=view==='kontra'?K[ik].id:L[il].id;S[t.dataset.note][id]=t.value;save()}});
+
+const dT=document.getElementById('dlgT'),dC=document.getElementById('dlgC'),code=document.getElementById('code'),err=document.getElementById('err');
+document.getElementById('tch').onclick=()=>{
+  if(teach){teach=false;try{localStorage.removeItem(KEY+'-t')}catch(e){}render();return}
+  code.value='';err.textContent='';dT.showModal();code.focus();
+};
+const tryCode=()=>{if(code.value.trim().toLowerCase()===CODE){teach=true;try{localStorage.setItem(KEY+'-t','1')}catch(e){}dT.close();render()}else err.textContent='Fel kod.'};
+document.getElementById('tOk').onclick=tryCode;
+code.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryCode()}});
+document.getElementById('tNo').onclick=()=>dT.close();
+document.getElementById('clr').onclick=()=>dC.showModal();
+document.getElementById('cNo').onclick=()=>dC.close();
+document.getElementById('cOk').onclick=()=>{S={k:{},kn:{},d:{},m:{},ln:{}};save();dC.close();render()};
+
+function setStor(on){
+  stor=on;document.body.classList.toggle('stor',on);
+  try{if(on&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+  render();
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&stor){stor=false;document.body.classList.remove('stor');render()}});
+document.addEventListener('keydown',e=>{
+  if(/TEXTAREA|INPUT/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;
+  const max=view==='kontra'?K.length-(teach?0:1):L.length-1;
+  if(view==='tolkning')return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const d=e.key==='ArrowRight'?1:-1;if(view==='kontra')ik=Math.max(0,Math.min(max,ik+d));else il=Math.max(0,Math.min(max,il+d));render()}
+});
+const fromHash=()=>{const h=location.hash.slice(1);view=['kontra','likvor','tolkning'].includes(h)?h:'kontra';render()};
+window.addEventListener('hashchange',fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
