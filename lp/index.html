@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumbalpunktion – fallövning</title>
-<meta name="claude:search" content="Interaktiv fallövning om lumbalpunktion för läkarstudenter. Studenten tar ställning till akut LP, fördröjd LP eller att avstå i sex fall och tolkar likvoranalyser i sex fall med diagnos- och analysval. Svaren sparas i mobilen, och ett lärarläge visar facit och ett tolkningsstöd. Ren, klinisk mobilsida i petrolblått med medicinska linjeillustrationer och ett storskärmsläge för projektor.">
+<meta name="claude:search" content="Interaktiv fallövning inför praktisk lumbalpunktionsträning för läkarstudenter. Studenten tar ställning till akut LP, fördröjd LP eller att avstå i sex fall och tolkar likvoranalyser i sex fall med diagnos- och analysval. Svaren sparas i mobilen, och ett lärarläge visar facit och ett tolkningsstöd. Ren, klinisk mobilsida i petrolblått med medicinska linjeillustrationer och ett storskärmsläge för projektor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a20);--soft:light-dark(#f2f7f9,#13262e);--line:light-dark(#d9e4e8,#24404b);--ink:light-dark(#10232b,#e6f0f3);--mut:light-dark(#4f6670,#9db4bd);--pet:light-dark(#1f6f8b,#5bb4d3);--petd:#1f6f8b;--cor:light-dark(#c9573c,#f0917a);--ok:light-dark(#2e7d5b,#6fcf9f);--okbg:light-dark(#e6f4ec,#163428);--corbg:light-dark(#fbece7,#3a211b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a20);--soft:light-dark(#f2f7f9,#13262e);--line:light-dark(#d9e4e8,#24404b);--ink:light-dark(#10232b,#e6f0f3);--mut:light-dark(#4f6670,#9db4bd);--pet:light-dark(#1f6f8b,#5bb4d3);--petd:#1f6f8b;--cor:light-dark(#b3472c,#f0917a);--ok:light-dark(#276b4e,#6fcf9f);--okbg:light-dark(#e6f4ec,#163428);--corbg:light-dark(#fbece7,#3a211b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -25,7 +25,10 @@ textarea{caret-color:var(--pet)}
 <body>
 
 <style>
-header{background:var(--petd);color:#fff}
+header{background:light-dark(#1f6f8b,#174f63);color:#fff}
+body:not(.home) #hero,body:not(.home) header p{display:none}
+body:not(.home) header .wrap{grid-template-columns:1fr;padding-top:18px;padding-bottom:16px}
+body:not(.home) header h1{font-size:clamp(24px,4vw,32px)}
 header .wrap{display:grid;gap:18px;align-items:center;padding-top:28px;padding-bottom:24px}
 @media(min-width:760px){header .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-top:40px;padding-bottom:40px}}
 header h1{font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.01em}
@@ -35,30 +38,42 @@ header p{margin:10px 0 0;color:#dcf0f6;max-width:34ch;font-size:17px}
 <header>
   <div class="wrap">
     <div>
-      <h1>Lumbalpunktion</h1>
-      <p>Ska du sticka – och vad visar likvorn? Ta ett fall i taget och välj dina svar.</p>
+      <h1>Lumbalpunktions&shy;träning</h1>
+      <p>Fallträning på egen hand och praktisk träning med lärare.</p>
+      <div class="crumb"><span class="cn">1</span>Fallträning<span class="cm">· ej lärarledd</span></div>
     </div>
-    <img id="hero" src="img/hero.jpg" alt="Lumbalpunktion i sidoläge med förstoring av nålen mellan ländkotorna" width="1400" height="933">
+    <img id="hero" fetchpriority="high" src="img/hero.jpg" alt="Lumbalpunktion i sidoläge med förstoring av nålen mellan ländkotorna" width="1400" height="933">
   </div>
 </header>
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:8px;padding-bottom:8px}
+nav .wrap{display:flex;align-items:center;gap:6px;padding-top:8px;padding-bottom:8px}
+.tabs{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+nav .back{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 12px 6px 6px;font-size:15px}
+nav .back svg{width:18px;height:18px}
+body.home nav{display:none}
+.crumb{display:none;align-items:center;gap:8px;margin-top:6px;font:600 16px Outfit,Inter,sans-serif;color:#fff}
+.crumb .cn{width:24px;height:24px;border-radius:50%;background:#fff;color:#1f6f8b;display:grid;place-items:center;font-size:14px}
+.crumb .cm{font:400 14px Inter,sans-serif;color:#cfe8f0}
+body:not(.home) .crumb{display:flex}
 nav button{min-height:48px;border:0;border-radius:10px;background:none;padding:6px 8px;font-weight:600;color:var(--mut);transition:background .15s,color .15s}
 nav button:hover{color:var(--ink)}
 nav button[aria-selected=true]{background:var(--soft);color:var(--pet)}
 nav button small{display:flex;justify-content:center;align-items:center;gap:4px;font-weight:500;font-size:13px}
-@media(max-width:480px){nav button small{display:none}nav button{font-size:15px}}
-#teachflag{display:none;background:var(--cor);color:#fff;font-size:13px;text-align:center;padding:4px}
+@media(max-width:480px){nav button small{display:none}nav button{font-size:14px;line-height:1.2;hyphens:manual}nav .back{padding-inline-end:6px}}
+#teachflag{display:none;background:#a8432a;color:#fff;font-size:13px;text-align:center;padding:4px}
 body.teach #teachflag{display:block}
 </style>
 <div id="teachflag">Lärarläge – facit visas</div>
 <nav>
-  <div class="wrap" role="tablist">
-    <button role="tab" id="t-kontra" data-v="kontra">Del 1 · LP?<small>Akut, fördröjd eller avstå</small></button>
-    <button role="tab" id="t-likvor" data-v="likvor">Del 2 · Likvor<small>Tolka analyserna</small></button>
+  <div class="wrap">
+    <button class="back" id="t-start" data-v="start" aria-label="Tillbaka till startsidan"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Start</button>
+    <div class="tabs" role="tablist">
+    <button role="tab" id="t-kontra" data-v="kontra">Kontra&shy;indikationer<small>Akut, fördröjd eller avstå</small></button>
+    <button role="tab" id="t-likvor" data-v="likvor">Likvor&shy;tolkning<small>Diagnos och analyser</small></button>
     <button role="tab" id="t-tolkning" data-v="tolkning"><span id="lockt"></span><small id="locks"></small></button>
+    </div>
   </div>
 </nav>
 
@@ -73,7 +88,7 @@ main.wrap{padding-top:28px;padding-bottom:48px}
 body.stor header,body.stor footer,body.stor #teachflag{display:none}
 body.stor .wrap{max-width:1600px}
 body.stor main{zoom:1.18}
-body.stor .pic{max-height:300px}
+body.stor .pic{height:300px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .chips .pos{margin-inline-start:auto;font-size:14px;color:var(--mut)}
 .chips #big{width:auto;height:40px;white-space:nowrap;align-items:center;gap:6px;padding:0 14px;border-radius:20px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;color:var(--mut)}
@@ -85,7 +100,7 @@ body.stor .pic{max-height:300px}
 .chips button.sum{width:auto;border-radius:22px;padding:0 14px}
 .card{background:var(--soft);border-radius:18px;padding:20px}
 .card h2{font-size:30px;margin-bottom:8px}
-.pic{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;background:#fff;border-radius:12px;margin-bottom:18px}
+.pic{display:block;width:auto;max-width:100%;height:230px;object-fit:contain;background:#fff;border-radius:14px;margin:0 auto 18px}
 .pt{font-size:17px;margin:0 0 20px;max-width:68ch}
 .q{font-weight:600;margin:26px 0 10px}
 .q span{font-weight:400;color:var(--mut);font-size:14px}
@@ -115,6 +130,61 @@ body.teach .fac{display:block}
 .gq{font-size:14px;color:var(--mut)}
 .kf span{font-size:13px;color:var(--mut)}.kf b{font-variant-numeric:tabular-nums}.kf em{font-style:normal;font-size:14px}
 @media(min-width:1000px){.kf{grid-template-columns:repeat(4,minmax(0,1fr))}.case .kf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lead{font-size:18px;max-width:62ch;margin:0 auto 28px;text-align:center}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"g1 g1 g2 g2" "s1 s2 s3 s4";gap:12px 16px}
+.grp{text-align:center;font-size:14px;color:var(--mut);padding-bottom:8px;border-bottom:2px solid var(--line)}
+.grp b{color:var(--ink);font-weight:600}
+.g1{grid-area:g1;border-color:var(--pet)}.g2{grid-area:g2}
+.s1{grid-area:s1}.s2{grid-area:s2}.s3{grid-area:s3}.s4{grid-area:s4}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 6px 10px;border:0;background:none;border-radius:16px;font:inherit;color:inherit}
+button.step{cursor:pointer;transition:background .15s}
+button.step:hover{background:var(--soft)}
+.s1::before,.s2::before,.s3::before{content:"";position:absolute;top:84px;left:calc(50% + 74px);width:calc(100% - 148px + 16px);border-top:3px dotted var(--line)}
+.cir{position:relative;width:140px;height:140px;border-radius:50%;border:4px solid var(--line);background:#fff;margin-bottom:10px}
+.cir img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+button.step .cir{border-color:light-dark(#b9d6e1,#2f5d6e)}
+.bn{position:absolute;top:-4px;right:-6px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 17px Outfit,Inter,sans-serif;border:3px solid var(--bg)}
+.sl{font-size:13px;font-weight:600;color:var(--mut)}
+.st{font:600 21px/1.2 Outfit,Inter,sans-serif}
+.ss{font-size:15px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500}
+button.step .pill{background:light-dark(#e1eff4,#1b3a45);color:var(--pet)}
+.cta{text-align:center;margin-top:28px}
+.cta .go{margin:0 auto}
+.cta p{max-width:52ch;margin:14px auto 0}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:0;border-radius:12px;background:var(--pet);color:var(--bg);font-weight:600;font-size:17px;padding:0 24px}
+.mut{color:var(--mut);font-size:15px}
+@media(max-width:760px){
+ .tl{grid-template-columns:minmax(0,1fr);grid-template-areas:"g1" "s1" "s2" "g2" "s3" "s4";gap:6px}
+ .grp{text-align:start;margin-top:12px}
+ .step{flex-direction:row;flex-wrap:wrap;text-align:start;align-items:center;column-gap:16px;padding:10px 6px}
+ .step .cir{width:88px;height:88px;margin:0;flex:none;grid-row:span 4}
+ .step{display:grid;grid-template-columns:88px minmax(0,1fr);row-gap:2px}
+ .step .cir{grid-row:1 / span 4}
+ .bn{width:30px;height:30px;font-size:14px;right:-8px}
+ .st{font-size:19px}
+ .pill{justify-self:start;margin-top:4px}
+ .s1::before,.s3::before{top:104px;left:50px;width:0;height:calc(100% - 92px);border-top:0;border-left:3px dotted var(--line)}
+ .s2::before{display:none}
+ .lead{text-align:start;margin-inline:0}
+}
+.tt{display:flex;flex-direction:column;gap:8px}
+.th,.tr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+.th{font-size:13px;font-weight:600;color:var(--mut);padding:0 16px}
+.tg{font:600 15px Outfit,Inter,sans-serif;color:var(--pet);margin:10px 0 0}
+.tr{background:var(--bg);border-radius:12px;padding:12px 16px;border-inline-start:0;box-shadow:inset 0 0 0 1px var(--line)}
+.tn{font-weight:600;display:flex;align-items:center;gap:10px}
+.tn::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--dot)}
+.b1{--dot:#b3472c}.b2{--dot:#1f6f8b}.b3{--dot:#c2185b}.b0{--dot:#9aa9b0}
+.tc{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tc small{font-size:13px;color:var(--mut)}
+.lv{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:500;background:var(--soft);color:var(--ink)}
+.lv i{font-style:normal;font-weight:700}
+.lv.m{background:light-dark(#fdf0d6,#3b2f14);color:light-dark(#8a5300,#f2c46b)}
+.lv.h,.lv.l{background:light-dark(#fbe4dd,#3a211b);color:light-dark(#a8432a,#f0917a)}
+.lv.b{background:light-dark(#fbe1ec,#3a1a28);color:light-dark(#a3154e,#f48fb8)}
+@media(max-width:700px){.th{display:none}.tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px}.tn{grid-column:1/-1}.lv{font-size:13px;padding:3px 8px;border-radius:10px}.tc small{font-size:12px}
+ .tc::before{content:attr(data-l);font-size:12px;color:var(--mut)}}
 .score{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:18px}
 .score .sl{font-weight:600;color:var(--pet);flex-basis:100%}
 @media(min-width:600px){.score .sl{flex-basis:auto}}
@@ -193,7 +263,7 @@ const K=[
  {id:'F',t:'69-årig kvinna med förmaksflimmer, hypertoni och diabetes. Behandlas med flera olika läkemedel, bland annat Eliquis. Hon har hög feber och huvudvärk, är trött och tagen samt något nackstel.'}
 ];
 const DX=[['A','Viral encefalit'],['B','Viral meningit'],['C','Bakteriell meningit (ej borrelia)'],['D','Neuroborrelios'],['E','Infektion utan CNS-engagemang']];
-const MB=[['A','Snabb-PCR för CNS-infektioner (14 agens)'],['B','PCR för 16S rRNA'],['C','Bakterieodling'],['D','Serologi för TBE'],['E','Serologi för borrelia'],['F','TB-odling'],['G','Ingen mikrobiologisk analys']];
+const MB=[['A','PCR för VZV, HSV-1, HSV-2 och enterovirus'],['B','PCR för 16S rRNA'],['C','Bakterieodling'],['D','Serologi för TBE'],['E','Serologi för borrelia'],['F','TB-odling'],['G','Ingen mikrobiologisk analys']];
 const L=[
  {id:1,t:'Den första september söker en tidigare frisk 22-årig kvinna med svår huvudvärk och feber sedan 4 dagar. Inga andra symtom. Påtagligt ljuskänslig och svårt att böja huvudet mot bröstet. Klar och orienterad.',
   lab:['404','75','<3','510','2,1','2,8|5,2']},
@@ -204,9 +274,7 @@ const L=[
  {id:4,t:'Den 16 augusti kommer en tidigare frisk 35-årig man till akuten. Han svarar bara ”ja” på alla frågor du ställer. Medföljande anhörig berättar att han haft feber i en vecka och klagat över yrsel och dubbelseende de senaste två dagarna, men nu säger han bara enstaka ord och förstår inte hur man klär på sig eller öppnar en dörr.',
   lab:['112','23','3','540','2,8','3,2|6,7']},
  {id:5,t:'Den 7 september söker en tidigare frisk 57-årig kvinna på grund av smärtor i vänster ben sedan några veckor. Smärtorna är värst på natten men blir lite bättre när hon går. Har gjort röntgen av knät som var normal och ultraljud av benet utan tecken på DVT.',
-  lab:['701','69','<3','910','3,4','3,3|5,7']},
- {id:6,t:'Den 7 maj söker en 38-årig kvinna med 4 dygns hög feber och svår huvudvärk som blir värre i starkt ljus. Generella muskelsmärtor och utstrålande smärtor mot båda låren. Vänster ansiktshalva ”känns konstig”.',
-  lab:['<3','<3','<3','180','1,3','2,8|5,1']}
+  lab:['701','69','<3','910','3,4','3,3|5,7']}
 ];
 const LABN=[['CSV-lymfocyter','×10⁶/L','<3'],['CSV-monocyter','×10⁶/L','<3'],['CSV-neutrofila','×10⁶/L','<3'],['CSV-albumin','mg/L','<320'],['CSV-laktat','mmol/L','0,5–1,8'],['CSV-glukos','mmol/L','>⅔ av P-glukos']];
 
@@ -215,19 +283,37 @@ let S={k:{},kn:{},d:{},m:{},ln:{}};
 try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let teach=false;try{teach=!STUDENT&&localStorage.getItem(KEY+'-t')==='1'}catch(e){}
-let view='kontra',ik=0,il=0,stor=false;
+let view='start',ik=0,il=0,stor=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fig=(k,cap,n)=>IMG[k]?`<figure class="fig${n?' n':''}"><img src="${IMG[k]}" alt="${esc(cap)}" loading="lazy"><figcaption>${cap}</figcaption></figure>`:'';
 const main=document.getElementById('main');
 const ICO={ok:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',l:'<svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',max:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',min:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',lock:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
 
 function chips(arr,cur,doneFn,extra){
-  const pos=cur<arr.length?`<span class="pos">Fall ${cur+1} av ${arr.length}</span>`:'';
+  const pos=cur<arr.length?`<span class="pos">${cur+1} av ${arr.length}</span>`:'';
   const big=`<button id="big" type="button" data-big="1">${stor?ICO.min:ICO.max}${stor?'Avsluta storskärm':'Storskärm'}</button>`;
   return `<div class="chips">${arr.map((x,i)=>`<button data-go="${i}" class="${doneFn(x)?'done':''}" aria-current="${i===cur}" aria-label="Fall ${x.id}">${x.id}</button>`).join('')}${extra||''}${pos}${big}</div>`;
 }
 function tag(ok,mine){return !teach?'':ok?`<span class="tag">${ICO.ok}Rätt svar</span>`:mine?'<span class="tag">Ditt val</span>':''}
 
+function rStart(){
+  const I={phone:'<svg class="ic" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>',
+   hand:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l6-6M14 4l6 6M8 12l4 4M11 7l6 6M17 3l4 4"/></svg>',
+   proj:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>'};
+  const st=(n,img,lab,t,sub,pill,v)=>{const inner=`<span class="cir"><img src="img/steg${n}.jpg" alt="" width="360" height="360"><span class="bn">${n}</span></span><span class="sl">Steg ${n} · ${lab}</span><span class="st">${t}</span><span class="ss">${sub}</span>${pill?`<span class="pill">${pill}</span>`:''}`;
+   return v?`<button class="step s${n}" data-view="${v}">${inner}</button>`:`<div class="step s${n}">${inner}</div>`};
+  main.innerHTML=`<p class="lead">Fyra steg: två på egen hand fram till lunch, två tillsammans med lärare efter lunch.</p>
+  <div class="tl">
+   <div class="grp g1"><b>Fallträning</b> · ej lärarledd, fram till lunch</div>
+   <div class="grp g2"><b>Praktisk träning</b> · lärarledd</div>
+   ${st(1,'','Fallträning','Ska du sticka?',`Akut, fördröjd eller avstå · ${K.length} fall`,I.phone+'Mobil','kontra')}
+   ${st(2,'','Fallträning','Vad visar likvorn?',`Diagnos och analyser · ${L.length} fall`,I.phone+'Mobil','likvor')}
+   ${st(3,'','Lärarledd','Praktisk LP-träning','Kl. 13:15 · trapphuset, plan 5',I.hand+'LP-docka')}
+   ${st(4,'','Lärarledd','Genomgång','Vi diskuterar era svar och jämför med facit','')}
+  </div>
+  <div class="cta"><button class="go" data-view="kontra">Starta fallträningen${ICO.r}</button>
+  <p class="mut">Ansvarig lärare hämtar er i trapphuset kl. 13:15. Frågor innan dess? Ring – numret står på tavlan.</p></div>`;
+}
 function rKontra(){
   const sumOn=teach&&ik===K.length;
   let h=(teach?score():'')+chips(K,ik,x=>S.k[x.id],teach?`<button class="sum" data-go="${K.length}" aria-current="${sumOn}">Genomgång</button>`:'');
@@ -264,7 +350,7 @@ function rKontra(){
    <p class="q">Varför? <span>(valfritt)</span></p>
    <textarea data-note="kn" placeholder="Din motivering…">${esc(S.kn[c.id]||'')}</textarea>
    ${teach?`<div class="fac"><h3>${ICO.ok}Facit: ${({a:'Akut LP',f:'Fördröjd LP',n:'Avstå helt'})[c.a]}</h3><p>${c.c}</p></div>`:''}</div></div>
-   <div class="pager"><button data-step="-1" ${ik?'':'disabled'}>${ICO.l}Föregående</button>${ik<K.length-1||teach?`<button class="nx" data-step="1">${ik<K.length-1?'Nästa fall':'Genomgång'}${ICO.r}</button>`:`<button class="nx" data-view="likvor">Till del 2${ICO.r}</button>`}</div>`;
+   <div class="pager"><button data-step="-1" ${ik?'':'disabled'}>${ICO.l}Föregående</button>${ik<K.length-1||teach?`<button class="nx" data-step="1">${ik<K.length-1?'Nästa fall':'Genomgång'}${ICO.r}</button>`:`<button class="nx" data-view="likvor">Till likvortolkningen${ICO.r}</button>`}</div>`;
   main.innerHTML=h;
 }
 
@@ -284,7 +370,7 @@ function score(){
   const k=K.filter(c=>S.k[c.id]===c.a).length;
   const d=L.filter(c=>S.d[c.id]===c.d).length;
   const m=L.filter(c=>{const x=(S.m[c.id]||[]).slice().sort().join();return x&&x===c.m.slice().sort().join()}).length;
-  return `<div class="score" role="status"><span class="sl">Ditt resultat</span><span><b>${k}</b> av ${K.length}<small>Del 1 · LP-beslut</small></span><span><b>${d}</b> av ${L.length}<small>Del 2 · diagnos</small></span><span><b>${m}</b> av ${L.length}<small>Del 2 · rätt analyser</small></span></div>`;
+  return `<div class="score" role="status"><span class="sl">Ditt resultat</span><span><b>${k}</b> av ${K.length}<small>Kontraindikationer</small></span><span><b>${d}</b> av ${L.length}<small>Likvor · diagnos</small></span><span><b>${m}</b> av ${L.length}<small>Likvor · rätt analyser</small></span></div>`;
 }
 function rLikvor(){
   const c=L[il],d=S.d[c.id],m=S.m[c.id]||[];
@@ -304,31 +390,31 @@ function rLikvor(){
   <div class="kf">${keyFind(c).map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b><em>${r[2]}</em></div>`).join('')}</div>
   <p class="gq">Glukoskvoten är normalt kring 0,6 och sjunker när P-glukos är högt. Som gräns för sänkt kvot används 0,4–0,5, inte ⅔. Lågt värde stödjer bakteriell genes men utesluter inte viral.</p>
   <p><strong>Tolkning.</strong> ${c.tl}</p><p><strong>Utfall.</strong> ${c.c}</p></div>`:''}</div></div>
-  <div class="pager"><button data-step="-1" ${il?'':'disabled'}>${ICO.l}Föregående</button><button class="nx" ${il<L.length-1?'data-step="1"':'data-view="tolkning"'}>${il<L.length-1?'Nästa fall':'Tolkningsstöd'}${ICO.r}</button></div>`;
+  <div class="pager"><button data-step="-1" ${il?'':'disabled'}>${ICO.l}Föregående</button>${il<L.length-1?`<button class="nx" data-step="1">Nästa fall${ICO.r}</button>`:STUDENT?'<span class="cnt">Klart! Vänta på genomgången.</span>':`<button class="nx" data-view="tolkning">Tolkningsstöd${ICO.r}</button>`}</div>`;
   main.innerHTML=h;
 }
 
 function rTolk(){
   if(!teach){main.innerHTML=`<div class="card lock"><div style="font-size:36px;color:var(--pet)">${ICO.lock}</div><h2 style="margin-top:10px">Tolkningsstödet visas vid genomgången</h2><p>Försök först tolka fallen själv. Tabellen öppnas när läraren går igenom svaren.</p></div>`;return}
-  const R=[];
-  main.innerHTML=`<div class="card"><h2>Tolkning av likvoranalyser</h2>
-  ${fig('meningit','Meningit – inflammation i hjärnhinnorna med celler i likvorn')}
-  <p style="color:var(--mut);margin:16px 0 14px">Rutinanalyser. Leukocyter anges i ×10⁶/L.</p>
-  <table class="stack"><thead><tr><th>Tillstånd</th><th>Leukocyter</th><th>Albumin</th><th>Glukos</th></tr></thead><tbody>
-  ${R.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>
-  <p style="font-size:13px;color:var(--mut);margin:8px 0 0">Data från Internetmedicin.se. Om glukos: i praktiken ligger likvor/P-glukos normalt kring 0,6, och kvoter ned mot 0,5 ses ofta utan bakteriell infektion – särskilt när P-glukos är förhöjt eller tagits vid en annan tidpunkt än LP.</p>
-  ${fig('celltal','Celltal och glukoskvot')}${fig('ror','Klar, grumlig och blodtonad likvor',1)}</div>`;
+  const c=(lv,t)=>`<span class="lv ${lv}">${{n:'',m:'↑',h:'↑↑',l:'↓',b:''}[lv]?`<i>${{m:'↑',h:'↑↑',l:'↓'}[lv]}</i>`:''}${t}</span>`;
+  const G=[];
+  main.innerHTML=`<div class="card"><h2>Tolkning av rutinanalyser</h2>
+  <p class="mut" style="margin:0 0 18px">Leukocyter anges i ×10⁶/L.</p>
+  <div class="tt"><div class="th"><span>Tillstånd</span><span>Leukocyter</span><span>Albumin</span><span>Glukos</span></div>
+  ${G.map(([g,rows])=>`<div class="tg">${g}</div>`+rows.map(([n,k,[cell,dom],al,gl])=>`<div class="tr ${k}"><b class="tn">${n}</b><span class="tc" data-l="Leukocyter">${cell}${dom?`<small>${dom}</small>`:''}</span><span class="tc" data-l="Albumin">${al}</span><span class="tc" data-l="Glukos">${gl}</span></div>`).join('')).join('')}
+  </div>
+  <p style="font-size:13px;color:var(--mut);margin:14px 0 0">Källa: Internetmedicin.se</p></div>`;
 }
-
 function render(){
-  if(STUDENT){document.getElementById('tch').hidden=true;document.getElementById('t-tolkning').hidden=true;document.querySelector('nav .wrap').style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if(view==='tolkning')view='kontra'}
+  document.body.classList.toggle('home',view==='start');
+  if(STUDENT){document.getElementById('tch').hidden=true;document.getElementById('t-tolkning').hidden=true;if(view==='tolkning')view='start'}
   document.body.classList.toggle('teach',teach);
   document.getElementById('lockt').textContent='Stöd';
   document.getElementById('locks').innerHTML=teach?'Tolkningstabell':ICO.lock+'Vid genomgång';
   document.getElementById('tch').textContent=teach?'Lämna lärarläge':'Lärarläge';
-  for(const b of document.querySelectorAll('nav [data-v]'))b.setAttribute('aria-selected',b.dataset.v===view);
+  for(const b of document.querySelectorAll('nav .tabs [data-v]'))b.setAttribute('aria-selected',b.dataset.v===view);
   if(!teach&&ik>=K.length)ik=K.length-1;
-  ({kontra:rKontra,likvor:rLikvor,tolkning:rTolk})[view]();
+  ({start:rStart,kontra:rKontra,likvor:rLikvor,tolkning:rTolk})[view]();
 }
 function go(v,top){view=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();if(top)window.scrollTo({top:document.querySelector('nav').offsetTop});}
 
@@ -371,10 +457,10 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 document.addEventListener('keydown',e=>{
   if(/TEXTAREA|INPUT/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;
   const max=view==='kontra'?K.length-(teach?0:1):L.length-1;
-  if(view==='tolkning')return;
+  if(view==='tolkning'||view==='start')return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const d=e.key==='ArrowRight'?1:-1;if(view==='kontra')ik=Math.max(0,Math.min(max,ik+d));else il=Math.max(0,Math.min(max,il+d));render()}
 });
-const fromHash=()=>{const h=location.hash.slice(1);view=['kontra','likvor','tolkning'].includes(h)?h:'kontra';render()};
+const fromHash=()=>{const h=location.hash.slice(1);view=['start','kontra','likvor','tolkning'].includes(h)?h:'start';render()};
 window.addEventListener('hashchange',fromHash);
 fromHash();
 }
